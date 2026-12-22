@@ -4,7 +4,7 @@ Brief for AI-assisted work on this repository. `README.md` explains the tool and
 
 ## What this is
 
-The Viscosity Ledger: a teaching model of a mountain bike fork's damping and spring curves, showing what oil choice and temperature do. All code is in `index.html`, which also loads the icon files and `pmr-caribou-pattern.png` from this repository. There is no build step, package manager or test suite. To run it, open the file in a browser.
+The Viscosity Ledger: a teaching model of a mountain bike fork's damping and spring curves, showing what oil choice and temperature do. All code is in `index.html`, which also loads the icon files and `pmr-caribou-pattern.webp` (header background) from this repository. `pmr-caribou-pattern.png` is the full-size original artwork; the page no longer loads it. There is no build step, package manager or test suite. To run it, open the file in a browser.
 
 It is a model, not a dyno. Shapes and percentages matter; newtons are illustrative.
 
@@ -26,7 +26,7 @@ Search for these banner comments. Line numbers drift.
 |---|---|
 | `OIL LIBRARY` | damper oils and bath oils: cSt at 40 and 100 °C, viscosity index |
 | `CONFIGS` | default setup and the three comparison slots |
-| `PHYSICS` | viscosity (ASTM D341), `compForce`, `rebForce`, `springF`, `hboF`, heat soak |
+| `PHYSICS` | viscosity (ASTM D341), parallel bleed and shim-stack damper (`compForce`, `rebForce`, `compKnee`), two-chamber air spring (`springF`, `SPRING`), `hboF`, heat soak |
 | `FORK CAP DIALS`, `CHART UTILS`, `MINI CHARTS`, `AMBIENT BAR`, `PANEL A`, `PANEL B` | controls and charts |
 | `SYNC CONTROLS`, `EVENTS`, `THEME` | UI wiring |
 | `QUICK LOOK`, `DEMO SCENARIO` | preset setups; they find oils by exact name |
@@ -42,7 +42,7 @@ Search for these banner comments. Line numbers drift.
 
 ## Before calling a change done
 
-Not all of these pass yet (December 2026). A failure is a bug to fix, not behavior to preserve.
+After the December 2026 fixes, checks 2 to 9 pass when the tool's own functions are called directly. The 390 px layout and contrast still need a look in a real browser. A failure is a bug to fix, not behavior to preserve.
 
 1. No console errors, nothing after `</html>`, no sideways scrolling at 390 px.
 2. Air spring: adding a volume token raises force at bottom-out and changes little in the first third of travel.
