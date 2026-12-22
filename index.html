@@ -14,22 +14,23 @@
     --bg:#EDE7D6; --bg-hi:#F5F1E5; --panel:#F8F4E9; --panel-2:#EEE7D3; --line:#D8CBAE;
     --recess:#E7DEC5; --recess2:#DCCFAE;
     --cap-b1:#F0C766; --cap-b2:#C9A227; --cap-b3:#6B4E12;
-    --silver:#241F19; --silver-dim:#6B6250;
-    --comp:#A8790E; --reb:#8A5A28; --spring:#5F6B23; --caution:#8C3A1E;
-    --text:#1C1712; --text-dim:#6B6250; --text-soft:#4A4235;
+    --silver:#241F19; --silver-dim:#625A49;
+    --comp:#A8790E; --reb:#8A5A28; --spring:#55601F; --caution:#8C3A1E;
+    --text:#1C1712; --text-dim:#625A49; --text-soft:#4A4235;
     --dust:#C9A227; --ash:#0B0A08; --haze:#3A3126; --bone:#E8E2D4;
+    --good:#56662F; --cold:#35606F; --hot:#8C4F1E;
   }
   [data-theme="coil"]{
     /* COIL - daylight reading-room variant: warm parchment, dark ink, gold accents */
     --bg:#EDE7D6; --bg-hi:#F5F1E5; --panel:#F8F4E9; --panel-2:#EEE7D3; --line:#D8CBAE;
     --recess:#E7DEC5; --recess2:#DCCFAE;
     --cap-b1:#F0C766; --cap-b2:#C9A227; --cap-b3:#6B4E12;
-    --silver:#241F19; --silver-dim:#6B6250;
-    --comp:#A8790E; --reb:#8A5A28; --spring:#5F6B23; --caution:#8C3A1E;
-    --text:#1C1712; --text-dim:#6B6250; --text-soft:#4A4235;
+    --silver:#241F19; --silver-dim:#625A49;
+    --comp:#A8790E; --reb:#8A5A28; --spring:#55601F; --caution:#8C3A1E;
+    --text:#1C1712; --text-dim:#625A49; --text-soft:#4A4235;
     /* Gold text needs a darker shade on parchment: #C9A227 is only 2.2:1 there, #6E5409 is 4.6:1 or better
        on every coil surface. The dark hero band keeps the bright gold (see .hero below). */
-    --dust:#6E5409;
+    --dust:#6E5409; --good:#56662F; --cold:#35606F; --hot:#8C4F1E;
   }
   [data-theme="air"]{
     /* AIR - midnight ash: dead-air black, concrete panels, gold + rust accents */
@@ -37,7 +38,8 @@
     --recess:#141110; --recess2:#221D16;
     --cap-b1:#F0C766; --cap-b2:#C9A227; --cap-b3:#6B4E12;
     --silver:#E8E2D4; --silver-dim:#8A8272;
-    --comp:#C9A227; --reb:#B8763F; --spring:#9C8B3F; --caution:#B8542E;
+    --comp:#C9A227; --reb:#C4854F; --spring:#A89746; --caution:#D2704A;
+    --good:#9BAE6A; --cold:#7FB2C6; --hot:#D08B52;
     --text:#E8E2D4; --text-dim:#A79E8C; --text-soft:#C9C2B0;
   }
   *{box-sizing:border-box;}
@@ -110,12 +112,13 @@
   .ql-desc{display:block; font-size:11.5px; font-weight:300; color:var(--text-dim); line-height:1.55;}
 
   main{display:grid; grid-template-columns:322px 1fr; gap:20px; align-items:start;}
-  @media (max-width:900px){ main{grid-template-columns:1fr;} }
+  @media (max-width:900px){ main{grid-template-columns:minmax(0,1fr);} }
+  main > div{min-width:0;}   /* let columns shrink; without this a wide child stretches the whole page */
 
   .card{background:var(--panel); border:1px solid var(--line);}
   .card + .card{margin-top:14px;}
   .card-head{width:100%; display:flex; align-items:center; gap:10px; padding:14px 16px;
-    background:transparent; border:0; cursor:pointer; text-align:left; color:inherit; font:inherit;}
+    background:transparent; border:0; cursor:pointer; text-align:left; color:inherit; font:inherit; flex-wrap:wrap;}
   .card-head:hover{background:var(--recess);}
   .card-head:focus-visible{outline:1px solid var(--dust); outline-offset:-1px;}
   .card-title{font-weight:400; font-size:10.5px;
@@ -164,7 +167,7 @@
   .dial-cell .code{position:absolute; top:7px; left:9px;
     font-size:9px; letter-spacing:.12em; color:var(--dust); font-weight:400;}
   .dial-cell .range{position:absolute; top:7px; right:9px;
-    font-size:8.5px; color:var(--text-dim); opacity:.85;}
+    font-size:8.5px; color:var(--text-dim);}
   .dial-label{font-size:9px; color:var(--text-dim);
     margin-top:5px; line-height:1.4; letter-spacing:.02em;}
   .dial-svg{cursor:grab; touch-action:none; display:block; margin:0 auto;}
@@ -173,7 +176,7 @@
   /* sliders */
   .row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;}
   .row label{font-size:11px; color:var(--text-dim); flex:none; width:88px; letter-spacing:.02em;}
-  .row input[type=range]{flex:1; height:2px; accent-color:var(--dust);}
+  .row input[type=range]{flex:1; min-width:0; height:2px; accent-color:var(--dust);}
   .val-chip{font-size:11px; background:var(--recess);
     border:1px solid var(--line); padding:4px 9px; min-width:60px;
     text-align:center; color:var(--dust); letter-spacing:.03em;}
@@ -208,7 +211,7 @@
   .oil-spec div{background:var(--panel); padding:7px 4px; text-align:center;}
   .oil-spec .k{font-size:8px; color:var(--text-dim); letter-spacing:.08em;}
   .oil-spec .v{font-size:13px; margin-top:3px; font-weight:400;}
-  .vi-hi{color:#7A8C4E;} .vi-lo{color:var(--caution);} .vi-mid{color:var(--dust);}
+  .vi-hi{color:var(--good);} .vi-lo{color:var(--caution);} .vi-mid{color:var(--dust);}
   .minipanel{margin-top:13px; background:var(--recess); border:1px solid var(--line);}
   .mini-toggle{width:100%; display:flex; align-items:center; gap:8px; padding:8px 10px;
     background:transparent; border:0; cursor:pointer; color:var(--text-dim);
@@ -285,9 +288,9 @@
   .link-row{display:flex; align-items:center; gap:8px; margin:-6px 0 11px;}
   .demo-btn{width:100%; padding:12px; border:1px solid var(--comp);
     background:transparent;
-    color:var(--comp); font-weight:400; font-size:10.5px;
+    color:var(--dust); font-weight:400; font-size:10.5px;
     letter-spacing:.16em; text-transform:uppercase; cursor:pointer; margin-bottom:10px; transition:all .2s ease;}
-  .demo-btn:hover{background:var(--comp); color:var(--panel);}
+  .demo-btn:hover{background:var(--dust); color:var(--panel);}
   .cfg-note{font-size:10.5px; font-weight:300; color:var(--text-dim); font-style:italic; line-height:1.5;
     margin:9px 0 0; padding-left:10px; border-left:2px solid var(--line);}
   .convo{font-size:13px; font-weight:300; line-height:1.68; color:var(--text-soft);}
@@ -326,11 +329,11 @@
     padding:10px 12px;}
   .tier b{font-size:9px; letter-spacing:.1em;
     padding:3px 8px; flex:none; margin-top:1px; font-weight:400;}
-  .t1 b{background:rgba(95,140,78,.14); color:#7A8C4E; border:1px solid rgba(95,140,78,.4);}
+  .t1 b{background:rgba(95,140,78,.14); color:var(--good); border:1px solid rgba(95,140,78,.4);}
   .t2 b{background:rgba(201,162,39,.14); color:var(--dust); border:1px solid rgba(201,162,39,.4);}
   .t3 b{background:rgba(140,58,30,.14); color:var(--caution); border:1px solid rgba(140,58,30,.4);}
   .tier span{font-size:12px; font-weight:300; line-height:1.55; color:var(--text-soft);}
-  .convo .good{color:#7A8C4E;}
+  .convo .good{color:var(--good);}
   .noken-badge{
     display:none; align-items:center; gap:8px; margin:-4px 0 13px;
     background:rgba(184,118,63,.08);
@@ -344,7 +347,7 @@
   .chk{display:flex; align-items:center; gap:9px;
     font-size:10.5px; color:var(--text-dim); cursor:pointer;}
 
-  .chart-legend{display:flex; gap:13px; font-size:10.5px;
+  .chart-legend{display:flex; flex-wrap:wrap; gap:4px 13px; font-size:10.5px;
     color:var(--text-dim); flex:none; letter-spacing:.02em;}
   .chart-legend span{display:inline-flex; align-items:center; gap:6px;}
   .swatch{width:11px;height:2px;display:inline-block;}
@@ -355,7 +358,7 @@
     letter-spacing:.06em; display:flex; align-items:center; gap:5px;}
   .stat-box .v{font-size:15px; margin-top:4px; font-weight:400;}
   .delta{font-size:10px; margin-left:5px;}
-  .up{color:var(--caution);} .down{color:#7A8C4E;}
+  .up{color:var(--caution);} .down{color:var(--good);}
   .runs-legend{display:flex; flex-wrap:wrap; gap:8px; margin:11px 0 3px;}
   .runs-legend .rl{display:flex; align-items:center; gap:7px; padding:6px 10px;
     background:var(--recess); border:1px solid var(--line);
@@ -454,7 +457,7 @@
         </button>
         <div class="card-body">
           <button class="demo-btn" id="demoBtn">Load 3-way comparison</button>
-          <button class="demo-btn" id="runBtn" style="border-color:#e2445c; color:#ff6d80;
+          <button class="demo-btn" id="runBtn" style="border-color:var(--caution); color:var(--caution);
             background:linear-gradient(90deg, rgba(226,68,92,.16), rgba(226,68,92,.04));">Simulate 5 runs &mdash; heat build</button>
           <div class="cfg-switch" id="cfgSwitch"></div>
           <div class="cfg-meta">
@@ -466,7 +469,7 @@
           <div class="style-row">
             <label>Colour</label>
             <div class="swatch-picker" id="swatchPicker"></div>
-            <input type="color" id="customColor" title="Custom colour">
+            <input type="color" id="customColor" title="Custom colour" aria-label="Custom colour">
           </div>
           <div class="style-row">
             <label>Line</label>
@@ -1231,6 +1234,9 @@ function drawAmbBar(){
   el.innerHTML=g;
 }
 
+/* A setup's colour mixed toward the body ink, so pale swatches stay readable as text. */
+const ink = col => 'color-mix(in srgb, '+col+' 50%, var(--text))';
+
 /* ============ PANEL A ============ */
 function drawA(){
   const w=660,h=320, xa=-800,xb=800, ya=0,yb=dampAxisTop(active().map(c=>c.s));
@@ -1282,7 +1288,7 @@ function buildStatsA(){
       let d='';
       if(c.id!==0){ const p=(val-f(b))/f(b)*100;
         d=`<span class="delta ${p>=0?'up':'down'}">${p>=0?'+':''}${p.toFixed(0)}%</span>`;}
-      return `<div style="font-size:13px"><span style="color:${c.color}">${Math.round(val)} N</span>${d}</div>`;
+      return `<div style="font-size:13px"><span style="color:${ink(c.color)}">${Math.round(val)} N</span>${d}</div>`;
     }).join('');
     return v+'</div></div>';
   }).join('');
@@ -1569,7 +1575,7 @@ function drawB(){
       const val=f(c.s); let d='';
       if(c.id!==0 && f(b)>0){const p=(val-f(b))/f(b)*100;
         d=`<span class="delta ${p>=0?'up':'down'}">${p>=0?'+':''}${p.toFixed(0)}%</span>`;}
-      return `<div style="font-size:13px"><span style="color:${c.color}">${Math.round(val)}${u||' N'}</span>${d}</div>`;
+      return `<div style="font-size:13px"><span style="color:${ink(c.color)}">${Math.round(val)}${u||' N'}</span>${d}</div>`;
     }).join('');
     return v+'</div></div>';
   }).join('');
@@ -1640,14 +1646,14 @@ function syncUI(){
   psi.value=s.psi; psiVal.textContent=s.psi+' psi';
   
   spacerVal.textContent=(s.spacers>0?'+':'')+s.spacers.toFixed(1);
-  spacerVal.style.color = s.spacers<0 ? '#B8763F' : 'var(--spring)';
+  spacerVal.style.color = s.spacers<0 ? 'var(--hot)' : 'var(--spring)';
   nokenBadge.classList.toggle('on', s.spacers<0);
   document.querySelectorAll('#speedSeg button').forEach(b=>
     b.classList.toggle('active', b.dataset.speed===s.speed));
   cfgNote.textContent = c.note || '';
   cfgNote.style.display = c.note ? '' : 'none';
   springScopeName.textContent = c.name;
-  springScopeName.style.color = c.color;
+  springScopeName.style.color = ink(c.color);
   enableChk.checked=c.on;
   enableChk.disabled=(c.id===0);
   enableTxt.textContent = c.id===0 ? 'Baseline always shown' : 'Show on chart';
@@ -1668,7 +1674,7 @@ function syncUI(){
 
   const nu = nuOf(s), nu20 = cSt(s.oil, 20), ratio = nu/nu20;
   viscVal.textContent = nu.toFixed(1) + ' cSt';
-  viscVal.style.color = ratio>1.25 ? '#4A7A8C' : ratio<0.8 ? '#B8763F' : 'var(--spring)';
+  viscVal.style.color = ratio>1.25 ? 'var(--cold)' : ratio<0.8 ? 'var(--hot)' : 'var(--spring)';
 
   const OT = oilTemp(s);
   tempHint.textContent = OT<12
@@ -1798,15 +1804,15 @@ qlTemp.addEventListener('click', ()=>{
   const shared = {LSC:11, HSC:3, LSR:10, HSR:3, bleed:4, cross:150,
                   oil:DEFAULT_OIL, spacers:1, psi:100, speed:'med', bath:0, soak:0};
   CFG[0].name='NORMAL 68\u00B0F';  CFG[0].color='#C9A227'; CFG[0].dash='';
-  CFG[0].note='A mild trailside morning \u2014 no heat soak either.';
+  CFG[0].note='A mild trailside morning, 68 \u00B0F / 20 \u00B0C \u2014 no heat soak either.';
   CFG[0].on=true; CFG[0].s=Object.assign(blank(), shared, {ambF:68});
 
   CFG[1].name='COLD 15\u00B0F';  CFG[1].color='#4A7A8C'; CFG[1].dash='7,5';
-  CFG[1].note='Below freezing \u2014 same fork, same clicks, oil just got stiff.';
+  CFG[1].note='Below freezing, 15 \u00B0F / \u22129 \u00B0C \u2014 same fork, same clicks, oil just got stiff.';
   CFG[1].on=true; CFG[1].s=Object.assign(blank(), shared, {ambF:15});
 
   CFG[2].name='HOT 100\u00B0F'; CFG[2].color='#8C3A1E'; CFG[2].dash='2,3.5';
-  CFG[2].note='Desert summer \u2014 oil is already thin before a single run of heat soak.';
+  CFG[2].note='Desert summer, 100 \u00B0F / 38 \u00B0C \u2014 oil is already thin before a single run of heat soak.';
   CFG[2].on=true; CFG[2].s=Object.assign(blank(), shared, {ambF:100});
 
   editing=0; syncUI(); openPanels(['card-a']); render();
@@ -1822,7 +1828,7 @@ const IDX = n => {
 };
 function loadDemo(){
   CFG[0].name='GARAGE · 68°F';
-  CFG[0].note='Fresh setup, 68 °F ambient, no heat soak, mid-VI Motorex 10wt, one token.';
+  CFG[0].note='Fresh setup, 68 °F / 20 °C ambient, no heat soak, mid-VI Motorex 10wt, one token.';
   CFG[0].on=true;
   CFG[0].s=Object.assign(blank(),{
     LSC:12, HSC:3, LSR:11, HSR:3,
@@ -1830,7 +1836,7 @@ function loadDemo(){
     psi:100, spacers:1, speed:'med', bath:0});
 
   CFG[1].name='RUN 4 — HOT';
-  CFG[1].note='Same clicks, same bike. 86 °F desert ambient plus four laps of heat soak, on low-VI oil.';
+  CFG[1].note='Same clicks, same bike. 86 °F / 30 °C desert ambient plus four laps of heat soak, on low-VI oil.';
   CFG[1].on=true;
   CFG[1].s=Object.assign(blank(),{
     LSC:12, HSC:3, LSR:11, HSR:3,
@@ -1838,7 +1844,7 @@ function loadDemo(){
     psi:100, spacers:1, speed:'fast', bath:0});
 
   CFG[2].name='NOKEN + HIGH VI';
-  CFG[2].note='72 °F ambient, moderate soak. Negative token for a coil-like curve, high-VI oil, opened low speed and firmer high speed.';
+  CFG[2].note='72 °F / 22 °C ambient, moderate soak. Negative token for a coil-like curve, high-VI oil, opened low speed and firmer high speed.';
   CFG[2].on=true;
   CFG[2].s=Object.assign(blank(),{
     LSC:6, HSC:5, LSR:8, HSR:4,
@@ -1853,7 +1859,7 @@ demoBtn.addEventListener('click', loadDemo);
 /* ============ CONVERSATION ============ */
 function pct(a,b){ return (a-b)/b*100; }
 function say(n){ return (n>=0?'+':'') + n.toFixed(0) + '%'; }
-function tag(c){ return '<span class="nm" style="color:'+c.color+'">'+c.name+'</span>'; }
+function tag(c){ return '<span class="nm" style="color:'+ink(c.color)+'">'+c.name+'</span>'; }
 
 let eliOpen = false;   // whether the plain-English box is open; survives re-renders
 function buildConversation(){
