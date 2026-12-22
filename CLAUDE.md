@@ -42,7 +42,7 @@ Search for these banner comments. Line numbers drift.
 
 ## Before calling a change done
 
-After the December 2026 fixes, checks 2 to 9 pass when the tool's own functions are called directly. The 390 px layout and contrast still need a look in a real browser. A failure is a bug to fix, not behavior to preserve.
+All of these passed in December 2026, including a headless-browser check at 390 px with every panel open. A failure is a bug to fix, not behavior to preserve.
 
 1. No console errors, nothing after `</html>`, no sideways scrolling at 390 px.
 2. Air spring: adding a volume token raises force at bottom-out and changes little in the first third of travel.
