@@ -14,19 +14,23 @@
     --bg:#EDE7D6; --bg-hi:#F5F1E5; --panel:#F8F4E9; --panel-2:#EEE7D3; --line:#D8CBAE;
     --recess:#E7DEC5; --recess2:#DCCFAE;
     --cap-b1:#F0C766; --cap-b2:#C9A227; --cap-b3:#6B4E12;
-    --silver:#241F19; --silver-dim:#6B6250;
-    --comp:#A8790E; --reb:#8A5A28; --spring:#5F6B23; --caution:#8C3A1E;
-    --text:#1C1712; --text-dim:#6B6250; --text-soft:#4A4235;
+    --silver:#241F19; --silver-dim:#625A49;
+    --comp:#A8790E; --reb:#8A5A28; --spring:#55601F; --caution:#8C3A1E;
+    --text:#1C1712; --text-dim:#625A49; --text-soft:#4A4235;
     --dust:#C9A227; --ash:#0B0A08; --haze:#3A3126; --bone:#E8E2D4;
+    --good:#56662F; --cold:#35606F; --hot:#8C4F1E;
   }
   [data-theme="coil"]{
     /* COIL - daylight reading-room variant: warm parchment, dark ink, gold accents */
     --bg:#EDE7D6; --bg-hi:#F5F1E5; --panel:#F8F4E9; --panel-2:#EEE7D3; --line:#D8CBAE;
     --recess:#E7DEC5; --recess2:#DCCFAE;
     --cap-b1:#F0C766; --cap-b2:#C9A227; --cap-b3:#6B4E12;
-    --silver:#241F19; --silver-dim:#6B6250;
-    --comp:#A8790E; --reb:#8A5A28; --spring:#5F6B23; --caution:#8C3A1E;
-    --text:#1C1712; --text-dim:#6B6250; --text-soft:#4A4235;
+    --silver:#241F19; --silver-dim:#625A49;
+    --comp:#A8790E; --reb:#8A5A28; --spring:#55601F; --caution:#8C3A1E;
+    --text:#1C1712; --text-dim:#625A49; --text-soft:#4A4235;
+    /* Gold text needs a darker shade on parchment: #C9A227 is only 2.2:1 there, #6E5409 is 4.6:1 or better
+       on every coil surface. The dark hero band keeps the bright gold (see .hero below). */
+    --dust:#6E5409; --good:#56662F; --cold:#35606F; --hot:#8C4F1E;
   }
   [data-theme="air"]{
     /* AIR - midnight ash: dead-air black, concrete panels, gold + rust accents */
@@ -34,7 +38,8 @@
     --recess:#141110; --recess2:#221D16;
     --cap-b1:#F0C766; --cap-b2:#C9A227; --cap-b3:#6B4E12;
     --silver:#E8E2D4; --silver-dim:#8A8272;
-    --comp:#C9A227; --reb:#B8763F; --spring:#9C8B3F; --caution:#B8542E;
+    --comp:#C9A227; --reb:#C4854F; --spring:#A89746; --caution:#D2704A;
+    --good:#9BAE6A; --cold:#7FB2C6; --hot:#D08B52;
     --text:#E8E2D4; --text-dim:#A79E8C; --text-soft:#C9C2B0;
   }
   *{box-sizing:border-box;}
@@ -61,7 +66,7 @@
   }
   .hero-pattern{
     position:absolute; inset:0; z-index:0; pointer-events:none;
-    background-image:url('pmr-caribou-pattern.png');
+    background-image:url('pmr-caribou-pattern.webp')  /* 66 KB copy sized for this display; the 7 MB PNG is the original artwork */;
     background-repeat:repeat; background-size:420px auto;
     opacity:.5; transition:opacity .35s ease;
   }
@@ -71,6 +76,7 @@
     background:linear-gradient(180deg, rgba(11,10,8,.25) 0%, rgba(11,10,8,.82) 100%);
   }
   .hero-inner{position:relative; z-index:2; max-width:1200px; margin:0 auto;}
+  .hero{--dust:#C9A227;}   /* hero is dark in both themes, so it keeps the bright gold */
   .hero .eyebrow{color:var(--dust);}
   .hero h1{color:var(--bone);}
   .hero .sub{color:#C9C2B0;}
@@ -106,12 +112,13 @@
   .ql-desc{display:block; font-size:11.5px; font-weight:300; color:var(--text-dim); line-height:1.55;}
 
   main{display:grid; grid-template-columns:322px 1fr; gap:20px; align-items:start;}
-  @media (max-width:900px){ main{grid-template-columns:1fr;} }
+  @media (max-width:900px){ main{grid-template-columns:minmax(0,1fr);} }
+  main > div{min-width:0;}   /* let columns shrink; without this a wide child stretches the whole page */
 
   .card{background:var(--panel); border:1px solid var(--line);}
   .card + .card{margin-top:14px;}
   .card-head{width:100%; display:flex; align-items:center; gap:10px; padding:14px 16px;
-    background:transparent; border:0; cursor:pointer; text-align:left; color:inherit; font:inherit;}
+    background:transparent; border:0; cursor:pointer; text-align:left; color:inherit; font:inherit; flex-wrap:wrap;}
   .card-head:hover{background:var(--recess);}
   .card-head:focus-visible{outline:1px solid var(--dust); outline-offset:-1px;}
   .card-title{font-weight:400; font-size:10.5px;
@@ -160,7 +167,7 @@
   .dial-cell .code{position:absolute; top:7px; left:9px;
     font-size:9px; letter-spacing:.12em; color:var(--dust); font-weight:400;}
   .dial-cell .range{position:absolute; top:7px; right:9px;
-    font-size:8.5px; color:var(--text-dim); opacity:.85;}
+    font-size:8.5px; color:var(--text-dim);}
   .dial-label{font-size:9px; color:var(--text-dim);
     margin-top:5px; line-height:1.4; letter-spacing:.02em;}
   .dial-svg{cursor:grab; touch-action:none; display:block; margin:0 auto;}
@@ -169,7 +176,7 @@
   /* sliders */
   .row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;}
   .row label{font-size:11px; color:var(--text-dim); flex:none; width:88px; letter-spacing:.02em;}
-  .row input[type=range]{flex:1; height:2px; accent-color:var(--dust);}
+  .row input[type=range]{flex:1; min-width:0; height:2px; accent-color:var(--dust);}
   .val-chip{font-size:11px; background:var(--recess);
     border:1px solid var(--line); padding:4px 9px; min-width:60px;
     text-align:center; color:var(--dust); letter-spacing:.03em;}
@@ -204,7 +211,7 @@
   .oil-spec div{background:var(--panel); padding:7px 4px; text-align:center;}
   .oil-spec .k{font-size:8px; color:var(--text-dim); letter-spacing:.08em;}
   .oil-spec .v{font-size:13px; margin-top:3px; font-weight:400;}
-  .vi-hi{color:#7A8C4E;} .vi-lo{color:var(--caution);} .vi-mid{color:var(--dust);}
+  .vi-hi{color:var(--good);} .vi-lo{color:var(--caution);} .vi-mid{color:var(--dust);}
   .minipanel{margin-top:13px; background:var(--recess); border:1px solid var(--line);}
   .mini-toggle{width:100%; display:flex; align-items:center; gap:8px; padding:8px 10px;
     background:transparent; border:0; cursor:pointer; color:var(--text-dim);
@@ -263,12 +270,12 @@
   @media (max-width:640px){ .axis-key{grid-template-columns:1fr;} }
   .axis-key .ak{background:var(--panel); padding:9px 11px; display:flex; gap:9px; align-items:flex-start;}
   .axis-key .ax{flex:none; width:18px; height:18px; display:flex; align-items:center; justify-content:center;
-    border:1px solid var(--dust); color:var(--dust); font-family:'Space Mono',monospace;
+    border:1px solid var(--dust); color:var(--dust); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     font-size:10px; margin-top:1px;}
   .axis-key .ak b{display:block; font-weight:400; font-size:11px; color:var(--text); margin-bottom:2px;}
   .axis-key .ak span.d{display:block; font-size:10px; font-weight:300; color:var(--text-dim); line-height:1.5;}
   .axis-key .ak span.r{display:block; font-size:9.5px; color:var(--text-soft);
-    font-family:'Space Mono',monospace; margin-top:3px;}
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; margin-top:3px;}
   .chart-scroll{overflow-x:visible;}
   .chart-scroll.deep{overflow-x:auto; -webkit-overflow-scrolling:touch;}
   .chart-scroll.deep svg{min-width:640px;}
@@ -281,9 +288,9 @@
   .link-row{display:flex; align-items:center; gap:8px; margin:-6px 0 11px;}
   .demo-btn{width:100%; padding:12px; border:1px solid var(--comp);
     background:transparent;
-    color:var(--comp); font-weight:400; font-size:10.5px;
+    color:var(--dust); font-weight:400; font-size:10.5px;
     letter-spacing:.16em; text-transform:uppercase; cursor:pointer; margin-bottom:10px; transition:all .2s ease;}
-  .demo-btn:hover{background:var(--comp); color:var(--panel);}
+  .demo-btn:hover{background:var(--dust); color:var(--panel);}
   .cfg-note{font-size:10.5px; font-weight:300; color:var(--text-dim); font-style:italic; line-height:1.5;
     margin:9px 0 0; padding-left:10px; border-left:2px solid var(--line);}
   .convo{font-size:13px; font-weight:300; line-height:1.68; color:var(--text-soft);}
@@ -322,11 +329,11 @@
     padding:10px 12px;}
   .tier b{font-size:9px; letter-spacing:.1em;
     padding:3px 8px; flex:none; margin-top:1px; font-weight:400;}
-  .t1 b{background:rgba(95,140,78,.14); color:#7A8C4E; border:1px solid rgba(95,140,78,.4);}
+  .t1 b{background:rgba(95,140,78,.14); color:var(--good); border:1px solid rgba(95,140,78,.4);}
   .t2 b{background:rgba(201,162,39,.14); color:var(--dust); border:1px solid rgba(201,162,39,.4);}
   .t3 b{background:rgba(140,58,30,.14); color:var(--caution); border:1px solid rgba(140,58,30,.4);}
   .tier span{font-size:12px; font-weight:300; line-height:1.55; color:var(--text-soft);}
-  .convo .good{color:#7A8C4E;}
+  .convo .good{color:var(--good);}
   .noken-badge{
     display:none; align-items:center; gap:8px; margin:-4px 0 13px;
     background:rgba(184,118,63,.08);
@@ -340,7 +347,7 @@
   .chk{display:flex; align-items:center; gap:9px;
     font-size:10.5px; color:var(--text-dim); cursor:pointer;}
 
-  .chart-legend{display:flex; gap:13px; font-size:10.5px;
+  .chart-legend{display:flex; flex-wrap:wrap; gap:4px 13px; font-size:10.5px;
     color:var(--text-dim); flex:none; letter-spacing:.02em;}
   .chart-legend span{display:inline-flex; align-items:center; gap:6px;}
   .swatch{width:11px;height:2px;display:inline-block;}
@@ -351,7 +358,7 @@
     letter-spacing:.06em; display:flex; align-items:center; gap:5px;}
   .stat-box .v{font-size:15px; margin-top:4px; font-weight:400;}
   .delta{font-size:10px; margin-left:5px;}
-  .up{color:var(--caution);} .down{color:#7A8C4E;}
+  .up{color:var(--caution);} .down{color:var(--good);}
   .runs-legend{display:flex; flex-wrap:wrap; gap:8px; margin:11px 0 3px;}
   .runs-legend .rl{display:flex; align-items:center; gap:7px; padding:6px 10px;
     background:var(--recess); border:1px solid var(--line);
@@ -380,7 +387,7 @@
   
   /* Tables */
   .rc-table{width:100%; border-collapse:collapse; margin:2px 0 13px;
-    font-family:'Space Mono',monospace; font-size:10.5px;}
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10.5px;}
   .rc-table th{text-align:right; padding:6px 7px; border-bottom:1px solid var(--line);
     color:var(--text-dim); font-weight:400; font-size:8.5px; letter-spacing:.08em; text-transform:uppercase;}
   .rc-table th:first-child, .rc-table td:first-child{text-align:left;}
@@ -450,7 +457,7 @@
         </button>
         <div class="card-body">
           <button class="demo-btn" id="demoBtn">Load 3-way comparison</button>
-          <button class="demo-btn" id="runBtn" style="border-color:#e2445c; color:#ff6d80;
+          <button class="demo-btn" id="runBtn" style="border-color:var(--caution); color:var(--caution);
             background:linear-gradient(90deg, rgba(226,68,92,.16), rgba(226,68,92,.04));">Simulate 5 runs &mdash; heat build</button>
           <div class="cfg-switch" id="cfgSwitch"></div>
           <div class="cfg-meta">
@@ -462,11 +469,11 @@
           <div class="style-row">
             <label>Colour</label>
             <div class="swatch-picker" id="swatchPicker"></div>
-            <input type="color" id="customColor" title="Custom colour">
+            <input type="color" id="customColor" title="Custom colour" aria-label="Custom colour">
           </div>
           <div class="style-row">
             <label>Line</label>
-            <select class="style-sel" id="styleSel"></select>
+            <select class="style-sel" id="styleSel" aria-label="Line style"></select>
           </div>
           <p class="cfg-note" id="cfgNote"></p>
           <p class="card-sub" style="margin:10px 0 0;">Baseline is always plotted. Settings 1 and 2 start empty — switch to one, tick <em>Show on chart</em>, and edit. On Panel&nbsp;A compression sits right of zero, rebound left; on Panel&nbsp;B the faded line is spring alone.</p>
@@ -522,13 +529,13 @@
           <p class="card-sub">The internals the clickers can't reach. These change the shape of the curve, not just its height.</p>
 
           <div class="row"><label>Ambient</label>
-            <input type="range" id="amb" min="-10" max="105" step="1">
+            <input type="range" id="amb" aria-label="Ambient temperature" min="-10" max="105" step="1">
             <span class="val-chip" id="ambVal" style="min-width:100px">&ndash;</span></div>
-          <svg id="ambBar" viewBox="0 0 300 26" width="100%" style="margin:-4px 0 10px"></svg>
+          <svg id="ambBar" viewBox="0 0 300 35" width="100%" style="margin:-4px 0 10px" role="img" aria-label="Ambient temperature scale"></svg>
 
-          <label class="info-tip" tabindex="0" style="display:block; font-family:'Space Mono',monospace; font-size:11px; color:var(--silver); margin-bottom:6px;">Bushing oil<span class="ico">&#9432;</span>
+          <label class="info-tip" tabindex="0" style="display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; color:var(--silver); margin-bottom:6px;">Bushing oil<span class="ico">&#9432;</span>
             <span class="tip-bubble">The oil that lubricates the lower-leg bushings — sold by weight (5wt, 10wt, 15wt...). On many forks this same fluid also fills the damper circuit (semi-bath / open-bath designs), which is why it's used here to drive the damping curve too. Fully sealed cartridge dampers (Fox FIT, RockShox Charger) run their own largely fixed internal fluid instead.</span></label>
-          <select class="oil-sel" id="oilSel"></select>
+          <select class="oil-sel" id="oilSel" aria-label="Damper oil"></select>
           <div class="oil-spec">
             <div><div class="k">cSt @40&deg;C / 104&#8457;</div><div class="v" id="o40">&ndash;</div></div>
             <div><div class="k">cSt @100&deg;C / 212&#8457;</div><div class="v" id="o100">&ndash;</div></div>
@@ -539,7 +546,7 @@
           <div class="row">
             <label class="info-tip" tabindex="0">Heat soak<span class="ico">&#9432;</span>
               <span class="tip-bubble">Extra heat the damper builds up internally as it works — separate from the air temperature outside. More laps, bigger hits, or harder braking add more soak. It stacks on top of ambient, so a cold day with heavy soak can still end up hot inside.</span></label>
-            <input type="range" id="temp" min="0" max="45" step="1">
+            <input type="range" id="temp" aria-label="Heat soak" min="0" max="45" step="1">
             <span class="val-chip" id="tempVal" style="min-width:104px">&ndash;</span>
           </div>
           <div class="row" style="margin-top:-6px">
@@ -554,30 +561,30 @@
 
           <div class="row">
             <label>Free bleed</label>
-            <input type="range" id="bleed" min="0" max="10" step="1">
+            <input type="range" id="bleed" aria-label="Free bleed" min="0" max="10" step="1">
             <span class="val-chip" id="bleedVal">4</span>
           </div>
           <p class="hint">Sets the damping floor below the clicker's reach. More bleed = softer off-the-top.</p>
 
           <div class="row">
             <label>Crossover</label>
-            <input type="range" id="cross" min="60" max="280" step="5">
+            <input type="range" id="cross" aria-label="Compression crossover" min="60" max="280" step="5">
             <span class="val-chip" id="crossVal">150</span>
           </div>
-          <p class="hint">Compression knee &mdash; shaft speed where the shim stack takes over from the bleed.</p>
+          <p class="hint">Compression knee &mdash; the shaft speed where the shim stack cracks open, set at 20&nbsp;&deg;C / 68&nbsp;&#8457; on the default oil. The stack opens at a set force, so thin hot oil reaches it later and thick cold oil sooner.</p>
 
           <div class="link-row">
             <label class="chk"><input type="checkbox" id="linkChk" checked> Rebound knee follows compression</label>
           </div>
           <div class="row" id="rcrossRow">
             <label>Reb. knee</label>
-            <input type="range" id="rcross" min="60" max="280" step="5">
+            <input type="range" id="rcross" aria-label="Rebound knee" min="60" max="280" step="5">
             <span class="val-chip" id="rcrossVal">150</span>
           </div>
           <p class="hint">Rebound has its own crossover gap and shim stack, so in a real damper this is set independently &mdash; there is no fixed ratio to compression.</p>
 
           <div class="row" style="margin-top:4px"><label>Bath oil</label>
-            <select class="oil-sel" id="bathSel" style="margin:0"></select></div>
+            <select class="oil-sel" id="bathSel" aria-label="Bath oil" style="margin:0"></select></div>
           <p class="hint">Lower-leg lubricant. It sets stiction and breakaway force, not the damping curve &mdash; a separate thing from damper fluid.</p>
 
           <label class="chk"><input type="checkbox" id="cavChk" checked> Show cavitation ceiling</label>
@@ -605,7 +612,7 @@
           <p class="card-sub">Separate from damping — shapes the bottom-out curve, not the velocity curve.</p>
           <p class="scope-note" id="springScopeNote">Editing <b id="springScopeName">BASELINE</b> only. These changes apply to this one scenario — switch setups above to compare.</p>
           <div class="row"><label>Air pressure</label>
-            <input type="range" id="psi" min="60" max="140" step="1">
+            <input type="range" id="psi" aria-label="Air pressure" min="60" max="140" step="1">
             <span class="val-chip" id="psiVal">100 psi</span></div>
           <div class="row"><label>Tokens</label>
             <div class="stepper"><button id="spacerDown">–</button>
@@ -732,12 +739,14 @@
           <div class="math">
 
             <h4>1 &middot; The damping curve</h4>
-            <p>Both compression and rebound use the same piecewise shape: a straight line below the crossover, a power curve above it.</p>
-            <div class="eq">v &le; v_knee :   F(v) = k_low &middot; v
-v &gt; v_knee :   F(v) = F_knee + k_high &middot; (v &minus; v_knee)^n
+            <p>Both compression and rebound model two oil paths side by side. The <b>bleed</b> is a fixed hole: force rises in a straight line with shaft speed. The <b>shim stack</b> is a spring-loaded valve that stays shut until the force reaches its crack force, then lets extra oil past.</p>
+            <div class="eq">F &le; F_crack :   F = k_low &middot; v                      <span class="cm">stack shut, bleed only</span>
+F &gt; F_crack :   v = F / k_low + ( (F &minus; F_crack) / k_high )^(1/n)   <span class="cm">bleed flow + stack flow</span>
 
-<span class="cm">where  F_knee = k_low &middot; v_knee</span></div>
-            <p><b>n</b> sets the character above the knee. n &lt; 1 is digressive (force flattens off), n = 1 is linear, n &gt; 1 is progressive. This build runs <b>n = 0.82</b> compression and <b>0.85</b> rebound &mdash; both digressive, which is how most modern MTB stacks behave. It is not currently exposed as a control.</p>
+<span class="cm">F_crack = k_low,ref &middot; v_cross     (k_low at the reference oil and temperature)</span>
+<span class="cm">v_knee  = F_crack / k_low            (where the stack actually opens today)</span></div>
+            <p>The tool solves the second line for F at each speed. Once the stack opens, oil has two ways out, so the slope above the knee is always lower than the bleed slope below it &mdash; the curve bends down (digressive) for any oil at any temperature. <b>n</b> sets how quickly the stack opens up: this build runs <b>n = 0.82</b> compression and <b>0.85</b> rebound. It is not currently exposed as a control.</p>
+            <p>The crack force is set by the shims, not the oil. So the <b>crossover</b> slider names the knee speed at 20&nbsp;&deg;C / 68&nbsp;&#8457; on the default oil. Thin hot oil has to move faster to reach the crack force, so the knee moves later; thick cold oil reaches it sooner.</p>
 
             <h4>2 &middot; Where k_low and k_high come from</h4>
             <div class="eq">k_low  = (clicker term) &times; bleedF &times; &mu;^0.90
@@ -746,9 +755,9 @@ k_high = (tune term)    &times; &mu;^0.28
 bleedF = 1 / (0.45 + (bleed/10) &times; 1.15)
 &mu;      = &nu;(oil, T) / &nu;_ref     <span class="cm">&nu;_ref = Motorex 10 at 20&nbsp;&deg;C / 68&nbsp;&#8457;</span>
 
-comp: clicker = 0.55 + (LSC/22) &times; 1.95 ,  tune = 0.6 + (HSC/6) &times; 1.4
-reb : clicker = 0.50 + (LSR/19) &times; 1.60 ,  tune = 0.6 + (HSR/6) &times; 1.4</div>
-            <p>The two viscosity exponents are the load-bearing assumption in this whole tool. Low-speed flow is bleed-orifice dominated and close to laminar, so force tracks viscosity almost linearly (0.90). High-speed flow through shim ports is closer to turbulent and much less viscosity-sensitive (0.28). That gap is why heat guts low-speed support while barely touching big-hit control.</p>
+comp: clicker = 0.55 + (LSC/22) &times; 1.95 ,  tune = 3.2 &times; (0.6 + (HSC/6) &times; 1.4)
+reb : clicker = 0.50 + (LSR/19) &times; 1.60 ,  tune = 2.8 &times; (0.6 + (HSR/6) &times; 1.4)</div>
+            <p>The two viscosity exponents are the load-bearing assumption in this whole tool. Low-speed flow is bleed-orifice dominated and close to laminar, so force tracks viscosity almost linearly (0.90). High-speed flow through shim ports is closer to turbulent and much less viscosity-sensitive (0.28). That gap is why heat guts low-speed support far more than big-hit control.</p>
 
             <h4>3 &middot; Oil viscosity vs. temperature</h4>
             <p>ASTM D341, the Walther relation, solved from each oil&rsquo;s published 40&nbsp;&deg;C (104&nbsp;&#8457;) and 100&nbsp;&deg;C (212&nbsp;&#8457;) points:</p>
@@ -763,35 +772,35 @@ soak(n) = 40 &middot; ( 1 &minus; e^(&minus;n/2) )   <span class="cm">n = run nu
             <p>Each run adds less heat than the one before, approaching an equilibrium the damper can shed.</p>
 
             <h4>5 &middot; Spring, bottom-out and friction</h4>
-            <div class="eq">P_atm(h) = 14.6959 &middot; (1 &minus; 0.0000068756 &middot; alt)^5.2559
-P_diff = 14.6959 &minus; P_atm(h)
+            <div class="eq">F_spring(x) = A &middot; P&#8320; &middot; [ (V&#8330; / (V&#8330; &minus; A&middot;x))^1.4 &minus; (V&#8331; / (V&#8331; + A&middot;x))^1.4 ]
 
-F_spring(x) = ((psi + P_diff)/100) &middot; (x / 170)^prog &middot; 4000
-prog        = max( 0.95 , 1.6 + tokens &times; 0.35 )
+P&#8320; = psi &times; 6894.757 + 101325          <span class="cm">absolute charge pressure, Pa</span>
+A  = 8 cm&sup2;   V&#8330; = 200 cc &minus; 10 cc &times; tokens   V&#8331; = 80 cc
 
 F_hbo(x)    = 1800 &middot; ((x &minus; 145)/25)^1.5 &middot; speedMult &middot; &mu;^0.4   <span class="cm">x &gt; 145 mm only</span>
 speedMult   = 0.5 slow / 1.0 med / 1.8 fast
 
 F_stiction  = 8 + 26 &middot; (&nu;_bath / 32)^0.45</div>
-            <p>Negative tokens (Noken-style high-volume cap) push <span style="font-family:'Space Mono',monospace">prog</span> down toward linear. The floor at 0.95 keeps the curve physical.</p>
+            <p>The air spring is two sealed chambers compressed adiabatically. The positive chamber shrinks as the fork compresses and the negative chamber grows, which softens the first part of the stroke. A volume token takes air out of the positive chamber, so the late stroke ramps harder and bottom-out force rises while the first third barely changes. Negative tokens (Noken-style high-volume caps) add volume back and flatten the curve toward coil-like. Piston area and chamber volumes are representative, not measured from any one fork.</p>
 
             <h4>6 &middot; Cavitation</h4>
             <p>A flat ceiling at <b>1950&nbsp;N</b>. Above it the model is not describing anything real &mdash; it marks where a fork-sized damper tends to run out of oil supply and go harsh, not a calculated limit.</p>
 
             <h4>7 &middot; What is sourced and what is not</h4>
             <div class="tiers">
-              <div class="tier t1"><b>VERIFIED</b><span>Walther / ASTM D341 is the industry-standard viscosity&ndash;temperature relation, and it has been <b>independently checked here</b>: the Motorex datasheet publishes a 20&nbsp;&deg;C (68&nbsp;&#8457;) viscosity that the model never sees as input, and predictions land within 1.0&ndash;1.3&nbsp;% of it across all three Supergliss grades (86 vs 85, 209 vs 207, 354 vs 350 cSt). Oil cSt and VI figures are manufacturer-published. The piecewise low-speed / crossover / high-speed structure follows established damper theory.</span></div>
+              <div class="tier t1"><b>VERIFIED</b><span>Walther / ASTM D341 is the industry-standard viscosity&ndash;temperature relation, and it has been <b>independently checked here</b>: the Motorex datasheet publishes a 20&nbsp;&deg;C (68&nbsp;&#8457;) viscosity that the model never sees as input, and predictions land within 1.0&ndash;1.3&nbsp;% of it across all three Supergliss grades (86 vs 85, 209 vs 207, 354 vs 350 cSt). Oil cSt and VI figures are manufacturer-published. The parallel bleed and shim-stack structure, and the two-chamber adiabatic air spring, follow established damper and gas theory.</span></div>
               <div class="tier t2"><b>REASONED</b><span>Viscosity exponents 0.90 and 0.28, chosen to reflect laminar bleed flow versus turbulent port flow. Digressive n of 0.82 / 0.85. Heat-soak time constant. Direction is defensible; exact values are not measured.</span></div>
-              <div class="tier t3"><b>PICKED</b><span>All absolute force magnitudes, the 4000&nbsp;N spring scale, the 1800&nbsp;N HBO scale, the 1950&nbsp;N cavitation ceiling, bleed and stiction coefficients. These are tuned to produce plausible-looking numbers, not fitted to any dyno.</span></div>
+              <div class="tier t3"><b>PICKED</b><span>All absolute force magnitudes, the air-spring piston area and chamber volumes, the 1800&nbsp;N HBO scale, the 1950&nbsp;N cavitation ceiling, bleed and stiction coefficients. These are tuned to produce plausible-looking numbers, not fitted to any dyno.</span></div>
             </div>
             <p><b>Read the shapes and the percentages, not the newtons.</b> The relationships this tool draws &mdash; how a curve bends, how far two oils diverge when cold, how much low speed fades relative to high speed &mdash; are the part worth trusting. The absolute forces are illustrative. No dyno data from any manufacturer was used, and nothing here has been validated against a real damper.</p>
 
             <h4>8 &middot; Known gaps</h4>
-            <p>Seal and bushing friction is folded into a single bath-oil term rather than modelled. There is no negative spring or top-out behaviour. Rebound and compression share one bleed value. Shaft-speed distribution across real terrain is not represented, so the chart shows the whole velocity range equally even though a rider spends most of their time in a narrow band of it. The "bushing oil" list drives the damping curve as an educational stand-in &mdash; on many forks (semi-bath, open-bath, DVO/EXT-style serviceable dampers) that's genuinely the same fluid, but fully sealed cartridge dampers (Fox FIT, RockShox Charger) run their own largely fixed internal fluid instead, closer to 15 cSt @ 40&deg;C / 104&#8457; regardless of what bushing oil is in the lower legs. One entry, marked with an asterisk, is an estimate rather than a published figure &mdash; see tier 9.</p>
+            <p>Seal and bushing friction is folded into a single bath-oil term rather than modelled. The negative spring is modelled as a fixed 80&nbsp;cc chamber; top-out is not modelled. Rebound and compression share one bleed value. Shaft-speed distribution across real terrain is not represented, so the chart shows the whole velocity range equally even though a rider spends most of their time in a narrow band of it. The "bushing oil" list drives the damping curve as an educational stand-in &mdash; on many forks (semi-bath, open-bath, DVO/EXT-style serviceable dampers) that's genuinely the same fluid, but fully sealed cartridge dampers (Fox FIT, RockShox Charger) run their own largely fixed internal fluid instead, closer to 15 cSt @ 40&deg;C / 104&#8457; regardless of what bushing oil is in the lower legs.</p>
 
             <h4>9 &middot; Oil data provenance</h4>
             <p>The bath-oil list comes straight off the <b>Motorex SUPERGLISS K technical datasheet</b> (viscosity per DIN 51562-1, VI per DIN ISO 2909, pour point per ASTM D5950): 32K is 33 / 5.8 cSt, VI 118, pour &minus;18&nbsp;&deg;C (0&nbsp;&#8457;); 68K is 67 / 8.7, VI 102, pour &minus;21&nbsp;&deg;C (&minus;6&nbsp;&#8457;); 100K is 103 / 11.3, VI 102. Shockcraft publishes matching temperature windows &mdash; 32K for &minus;10 to 10&nbsp;&deg;C (14 to 50&nbsp;&#8457;), 68K for 0 to 30&nbsp;&deg;C (32 to 86&nbsp;&#8457;), 100K for 10 to 40&nbsp;&deg;C (50 to 104&nbsp;&#8457;) &mdash; which is why those ranges appear in the dropdown.</p>
             <p>Worth knowing: Supergliss is a slideway oil, and Motorex explicitly says <b>do not use it in fork dampers</b>. It lubricates bushings. That is exactly why this tool keeps the two lists separate &mdash; the damper list drives the curve, the bath list drives stiction only.</p>
+            <p>Maxima Bicycle Fork 5wt was listed with a VI of 150. Its own 40&nbsp;&deg;C and 100&nbsp;&deg;C figures give 96 by ASTM D2270, and the source comparison table&rsquo;s recalculated column gives 98, so this tool now shows 96. The curve never used the VI figure; it uses the two viscosities.</p>
             <p>The cold damper entry, Motorex Racing Fork 2.5wt, uses the post-2016 reformulation figures (14.5 / 4.5 cSt, VI &gt;250) that Motorex confirmed directly to Shockcraft after an earlier published table was found to be wrong. Its VI of 260 is among the highest in the list, which is what lets it stay workable when thicker oils stiffen up.</p>
           </div>
         </div>
@@ -806,7 +815,7 @@ F_stiction  = 8 + 26 &middot; (&nu;_bath / 32)^0.45</div>
       <span class="card-title"><span class="dot" style="background:var(--silver)"></span>Atmospheric &amp; Thermal Drift (Tire &amp; Suspension)</span>
     </button>
     <div class="card-body">
-      <p class="card-sub" style="max-width:100%;">Calculate the net gauge pressure shift based on elevation and temperature. Because shock pumps and tire gauges measure relative to outside air, ascending a mountain increases effective pressure inside sealed chambers, while dropping temperatures decrease it.</p>
+      <p class="card-sub" style="max-width:100%;">What your gauge will read at the summit, and whether that change matters. Pumps and gauges measure against outside air, so going up makes every sealed chamber read higher and colder air makes it read lower. For a tire, the reading is what holds it up, so the change is real. For a fork or shock air spring, the outside air only pushes on the small shaft area, so most of the change is the gauge, not the spring.</p>
       
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; align-items:start; margin-top:16px;">
         
@@ -825,19 +834,19 @@ F_stiction  = 8 + 26 &middot; (&nu;_bath / 32)^0.45</div>
 
           <div class="row">
             <label>Start PSI</label>
-            <input type="range" id="altPsi" min="10" max="300" step="0.5" value="25">
+            <input type="range" id="altPsi" aria-label="Starting pressure" min="10" max="300" step="0.5" value="25">
             <span class="val-chip" id="altPsiVal" style="min-width:74px">25.0 psi</span>
           </div>
 
           <div class="row">
             <label>Start Elev.</label>
-            <input type="range" id="altStartElev" min="0" max="14000" step="500" value="5000">
+            <input type="range" id="altStartElev" aria-label="Starting elevation" min="0" max="14000" step="500" value="5000">
             <span class="val-chip" id="altStartElevVal" style="min-width:74px">5000 ft</span>
           </div>
 
           <div class="row">
             <label>Start Temp</label>
-            <input type="range" id="altStartTemp" min="10" max="110" step="1" value="70">
+            <input type="range" id="altStartTemp" aria-label="Starting temperature" min="10" max="110" step="1" value="70">
             <span class="val-chip" id="altStartTempVal" style="min-width:110px">70 &deg;F (21 &deg;C)</span>
           </div>
           <p class="hint">Set these to match the conditions where you are actually filling the air (e.g., your warm garage or base area hotel).</p>
@@ -849,13 +858,13 @@ F_stiction  = 8 + 26 &middot; (&nu;_bath / 32)^0.45</div>
           
           <div class="row">
             <label>Target Elev.</label>
-            <input type="range" id="altTargetElev" min="0" max="14000" step="500" value="10000">
+            <input type="range" id="altTargetElev" aria-label="Summit elevation" min="0" max="14000" step="500" value="10000">
             <span class="val-chip" id="altTargetElevVal" style="min-width:74px">10000 ft</span>
           </div>
 
           <div class="row">
             <label>Target Temp</label>
-            <input type="range" id="altTargetTemp" min="10" max="110" step="1" value="60">
+            <input type="range" id="altTargetTemp" aria-label="Summit temperature" min="10" max="110" step="1" value="60">
             <span class="val-chip" id="altTargetTempVal" style="min-width:110px">60 &deg;F (16 &deg;C)</span>
           </div>
           
@@ -900,7 +909,7 @@ F_stiction  = 8 + 26 &middot; (&nu;_bath / 32)^0.45</div>
       <div class="minipanel min" style="margin-top: 24px;">
         <button class="mini-toggle" type="button">
           <span class="chev sm"></span>
-          <span style="text-transform: none; letter-spacing: normal; font-size: 11px;">Is the altitude effecting the viscosity of the oil?</span>
+          <span style="text-transform: none; letter-spacing: normal; font-size: 11px;">Is the altitude affecting the viscosity of the oil?</span>
         </button>
         <div class="mini-body">
           <p style="font-size: 11.5px; line-height: 1.55; color: var(--text-soft); padding-top: 4px; margin: 0;">Directly speaking, altitude does not physically change oil viscosity, but indirectly: the drop in barometric pressure and thin air at high elevations change cooling efficiency and ambient temperatures, which are the actual factors affecting how oil flows.</p>
@@ -922,7 +931,7 @@ F_stiction  = 8 + 26 &middot; (&nu;_bath / 32)^0.45</div>
    Collated from suspension-fluid comparison tables; treat as nominal figures. */
 const OILS = [
   {n:'Showa SS-05 (OEM light)',        v40:15.65, v100:3.60, vi:116},
-  {n:'Maxima Bicycle Fork 5wt',        v40:15.90, v100:3.51, vi:150},
+  {n:'Maxima Bicycle Fork 5wt',        v40:15.90, v100:3.51, vi:96},  // source table said 150; D2270 from its own cSt gives 96 (table's recalculated column: 98)
   {n:'Race Tech / Motorex Light US-1', v40:15.20, v100:4.40, vi:222},
   {n:'Penske Lightweight Shock',       v40:15.50, v100:6.30, vi:434},
   {n:'Maxima Racing Shock - Heavy',    v40:28.90, v100:9.40, vi:334},
@@ -949,7 +958,7 @@ const DEFAULT_OIL = 7, DEFAULT_BATH = 0;
 /* ============ CONFIGS ============ */
 function blank(){return{LSC:11,HSC:3,LSR:10,HSR:3,temp:20,bleed:4,cross:150,
   psi:100,spacers:1,speed:'med',oil:DEFAULT_OIL,bath:DEFAULT_BATH,rcross:150,rlink:true,
-  ambF:68, soak:0, alt:0};}
+  ambF:68, soak:0};}
 const CFG = [
   {id:0, name:'BASELINE',  dash:'',       color:'#C9A227', on:true,  note:'', s:blank()},
   {id:1, name:'SETTING 1', dash:'7,5',    color:'#B8763F', on:false, note:'', s:blank()},
@@ -980,41 +989,67 @@ function stiction(s){
   return 8 + 26*Math.pow(nu/32, 0.45);
 }
 
-// Low-speed flow is bleed/orifice dominated -> strongly viscosity sensitive.
-// High-speed flow through shim ports is more inertial -> weakly sensitive.
+/* Damper model: two oil paths in parallel.
+   1. The bleed (low-speed needle) is a fixed orifice: force = kB * speed, and kB
+      scales with viscosity^0.9 because slow flow through a small hole is viscous.
+   2. The shim stack is a spring-loaded valve. It stays shut until the force reaches
+      its crack force, then lets extra oil past: force = crack + kS * q^n, where q is
+      the stack's share of the flow. kS scales weakly (viscosity^0.28) because fast
+      flow through shim ports is mostly inertial.
+   Once the stack opens, oil has two ways out, so the combined slope is always lower
+   than the bleed slope alone: the curve bends DOWN at the knee for any oil at any
+   temperature (digressive). The crack force is set by the shims, not the oil, so
+   the crossover slider names the knee speed at 68 F on the default oil; thin hot oil
+   reaches the crack force at a higher speed, thick cold oil at a lower one. */
+const COMP_HS_GAIN = 3.2, COMP_HS_EXP = 0.82;   // compression shim-stack stiffness and curve
+const REB_HS_GAIN  = 2.8, REB_HS_EXP  = 0.85;   // rebound shim-stack stiffness and curve
+function bleedFactor(s){ return 1/(0.45 + (s.bleed/10)*1.15); }
+function compLowRef(s){ return (0.55 + (s.LSC/22)*1.95) * bleedFactor(s); } // bleed slope at reference viscosity
+function rebLowRef(s){  return (0.5  + (s.LSR/19)*1.6)  * bleedFactor(s); }
+function rebCross(s){ return s.rlink ? s.cross : s.rcross; }
+/* Solve the two parallel paths for the force at shaft speed v (mm/s).
+   kB bleed slope, Fc crack force, kS stack stiffness, n stack exponent. */
+function parallelForce(v, kB, Fc, kS, n){
+  if(v*kB <= Fc) return v*kB;                     // stack still shut: bleed only
+  let lo = Fc, hi = v*kB;                         // answer lies between crack and bleed-only force
+  for(let i=0;i<48;i++){
+    const f = (lo+hi)/2, flow = f/kB + Math.pow((f-Fc)/kS, 1/n);
+    if(flow > v) hi = f; else lo = f;
+  }
+  return (lo+hi)/2;
+}
 function compForce(v,s){
-  const mu = visc(s);
-  const muLS = Math.pow(mu,0.9), muHS = Math.pow(mu,0.28);
-  const bleedF = 1/(0.45 + (s.bleed/10)*1.15);
-  const kLow = (0.55 + (s.LSC/22)*1.95) * bleedF * muLS;
-  const vK = s.cross;
-  const Fk = kLow*vK;
-  if(v<=vK) return kLow*v;
-  const hs = (0.6 + (s.HSC/6)*1.4) * muHS;
-  return Fk + 3.2*hs*Math.pow(v-vK,0.82);
+  const mu = visc(s), kRef = compLowRef(s);
+  const kB = kRef*Math.pow(mu,0.9), Fc = kRef*s.cross;
+  const kS = COMP_HS_GAIN*(0.6 + (s.HSC/6)*1.4)*Math.pow(mu,0.28);
+  return parallelForce(v, kB, Fc, kS, COMP_HS_EXP);
 }
 function rebForce(v,s){
-  const mu = visc(s);
-  const muLS = Math.pow(mu,0.9), muHS = Math.pow(mu,0.28);
-  const bleedF = 1/(0.45 + (s.bleed/10)*1.15);
-  const kLow = (0.5 + (s.LSR/19)*1.6) * bleedF * muLS;
-  const vK = s.rlink ? s.cross : s.rcross;
-  const Fk = kLow*vK;
-  if(v<=vK) return kLow*v;
-  const hs = (0.6 + (s.HSR/6)*1.4) * muHS;
-  return Fk + 2.8*hs*Math.pow(v-vK,0.85);
+  const mu = visc(s), kRef = rebLowRef(s);
+  const kB = kRef*Math.pow(mu,0.9), Fc = kRef*rebCross(s);
+  const kS = REB_HS_GAIN*(0.6 + (s.HSR/6)*1.4)*Math.pow(mu,0.28);
+  return parallelForce(v, kB, Fc, kS, REB_HS_EXP);
 }
+/* Shaft speed at which the stack actually cracks for this oil and temperature. */
+function compKnee(s){ return s.cross/Math.pow(visc(s),0.9); }
+function rebKnee(s){  return rebCross(s)/Math.pow(visc(s),0.9); }
 const CAV_N = 1950; // force above which a fork this size tends to cavitate / go harsh
 const TRAVEL = 170;
+/* Air spring: two sealed gas chambers, compressed adiabatically (gamma 1.4).
+   Positive chamber shrinks as the fork compresses; the negative chamber grows.
+   Each volume token takes 10 cc out of the positive chamber; negative tokens
+   (Noken-style high-volume caps) add it back. Absolute pressure throughout.
+   Geometry is a representative 35-38 mm fork, picked, not measured: trust the
+   shape of the curve more than its newtons. */
+const SPRING = {PISTON_M2:8e-4, POS_CC:200, NEG_CC:80, TOKEN_CC:10, GAMMA:1.4};
+const PSI_TO_PA = 6894.757, P_ATM_PA = 101325;
 function springF(x,s){
-  // Atmospheric pressure decay offsets external pressure against internal
-  const p_atm = 14.6959 * Math.pow(1 - (0.0000068756 * (s.alt || 0)), 5.2559);
-  const effectivePsi = s.psi + (14.6959 - p_atm);
-  
-  // Negative tokens (Noken-style high-volume cap) raise air volume, lowering the
-  // compression ratio -> flatter, more coil-like curve. Floor keeps it physical.
-  const prog = Math.max(0.95, 1.6 + s.spacers*0.35);
-  return (effectivePsi/100)*Math.pow(x/TRAVEL, prog)*4000;
+  const A = SPRING.PISTON_M2, d = x/1000;
+  const vPos = (SPRING.POS_CC - s.spacers*SPRING.TOKEN_CC)*1e-6, vNeg = SPRING.NEG_CC*1e-6;
+  const p0 = s.psi*PSI_TO_PA + P_ATM_PA;             // absolute charge pressure
+  const pos = Math.pow(vPos/(vPos - A*d), SPRING.GAMMA);
+  const neg = Math.pow(vNeg/(vNeg + A*d), SPRING.GAMMA);
+  return A*p0*(pos - neg);
 }
 function hboF(x,s){
   const start = TRAVEL-25;
@@ -1060,13 +1095,13 @@ function buildDial(key){
     <path d="${capPath(100,100,58,10,6)}" fill="url(#g${key})" stroke="#3D2C0A" stroke-width="1.5"/>
     ${[0,1,2,3,4,5].map(i=>{const t=i*Math.PI/3+Math.PI/6;
       return `<circle cx="${(100+66*Math.cos(t)).toFixed(1)}" cy="${(100+66*Math.sin(t)).toFixed(1)}" r="3.2" fill="#F0DDA0" opacity="0.55"/>`;}).join('')}
-    <text font-family="Space Grotesk,sans-serif" font-weight="700" font-size="15" letter-spacing="3" fill="#2A1D06">
+    <text font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="700" font-size="15" letter-spacing="3" fill="#2A1D06">
       <textPath href="#a${key}" startOffset="50%" text-anchor="middle">PMR</textPath></text>
     <circle cx="100" cy="100" r="40" fill="#8A6414" stroke="#B8922A"/>
     <circle cx="100" cy="100" r="34" fill="none" stroke="#D9B65C" opacity="0.6"/>
   </g>
   <circle cx="100" cy="100" r="24" fill="#0a0d12" stroke="${c}" stroke-width="1.5"/>
-  <text id="num-${key}" x="100" y="107" text-anchor="middle" font-family="Space Mono,monospace"
+  <text id="num-${key}" x="100" y="107" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
     font-weight="700" font-size="20" fill="${c}">0</text>`;
 
   let drag=false, a0=0, v0=0;
@@ -1106,14 +1141,24 @@ function axes(w,h,xa,xb,ya,yb,xl,yl,xt,yt){
          <line x1="${M.l}" y1="${M.t}" x2="${M.l}" y2="${h-M.b}" stroke="var(--line)"/>`;
   xt.forEach(v=>{const x=X(v,xa,xb,w);
     s+=`<line x1="${x}" y1="${h-M.b}" x2="${x}" y2="${h-M.b+4}" stroke="var(--line)"/>
-        <text x="${x}" y="${h-M.b+16}" font-size="9.5" fill="var(--text-dim)" text-anchor="middle" font-family="Space Mono,monospace">${v}</text>`;});
+        <text x="${x}" y="${h-M.b+16}" font-size="9.5" fill="var(--text-dim)" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">${v}</text>`;});
   yt.forEach(v=>{const y=Y(v,ya,yb,h);
     s+=`<line x1="${M.l-4}" y1="${y}" x2="${M.l}" y2="${y}" stroke="var(--line)"/>
         <line x1="${M.l}" y1="${y}" x2="${w-M.r}" y2="${y}" stroke="var(--line)" opacity="0.35"/>
-        <text x="${M.l-8}" y="${y+3}" font-size="9.5" fill="var(--text-dim)" text-anchor="end" font-family="Space Mono,monospace">${v}</text>`;});
-  s+=`<text x="${(w+M.l-M.r)/2}" y="${h-4}" font-size="10" fill="var(--text-dim)" text-anchor="middle" font-family="Space Mono,monospace">${xl}</text>
-      <text x="12" y="${(h-M.b+M.t)/2}" font-size="10" fill="var(--text-dim)" text-anchor="middle" font-family="Space Mono,monospace" transform="rotate(-90 12 ${(h-M.b+M.t)/2})">${yl}</text>`;
+        <text x="${M.l-8}" y="${y+3}" font-size="9.5" fill="var(--text-dim)" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">${v}</text>`;});
+  s+=`<text x="${(w+M.l-M.r)/2}" y="${h-4}" font-size="10" fill="var(--text-dim)" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">${xl}</text>
+      <text x="12" y="${(h-M.b+M.t)/2}" font-size="10" fill="var(--text-dim)" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" transform="rotate(-90 12 ${(h-M.b+M.t)/2})">${yl}</text>`;
   return s;
+}
+/* Force axes grow to fit: no curve is ever cut off flat at the top of a chart.
+   Damping axes start at 2400 N and grow in 1200 N steps; the spring axis starts at
+   8000 N and grows in 2000 N steps. Raise the minimums to keep axes steadier. */
+const DAMP_AXIS_MIN = 2400, DAMP_AXIS_STEP = 1200, SPRING_AXIS_MIN = 8000, SPRING_AXIS_STEP = 2000;
+function axisTop(maxF, min, step){ return Math.max(min, Math.ceil(maxF/step)*step); }
+function quarterTicks(top){ return [0,1,2,3,4].map(i=>Math.round(top*i/4)); }
+/* Largest damping force any of these setups reaches on the chart (forces rise with speed). */
+function dampAxisTop(setups){
+  return axisTop(Math.max(...setups.map(s=>Math.max(compForce(800,s), rebForce(800,s)))), DAMP_AXIS_MIN, DAMP_AXIS_STEP);
 }
 const P=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
 const active=()=>CFG.filter(c=>c.on);
@@ -1135,24 +1180,24 @@ function sweepConfigs(){
 function drawMini(id){
   const el = document.getElementById('chartMini'+id);
   if(!el) return;
-  const w=300,h=140, xa=-800,xb=800, ya=0,yb=2400;
+  const w=300,h=140, xa=-800,xb=800, ya=0,yb=dampAxisTop(active().map(c=>c.s));
   const m={l:28,r:8,t:8,b:22};
   const mx=x=>m.l+(x-xa)/(xb-xa)*(w-m.l-m.r);
   const my=y=>(h-m.b)-(y-ya)/(yb-ya)*(h-m.t-m.b);
   let g='';
   g+=`<rect x="${m.l}" y="${m.t}" width="${w-m.l-m.r}" height="${Math.max(0,my(CAV_N)-m.t)}" fill="var(--caution)" opacity="0.07"/>`;
-  [0,800,1600,2400].forEach(v=>{const y=my(v);
+  quarterTicks(yb).forEach(v=>{const y=my(v);
     g+=`<line x1="${m.l}" y1="${y}" x2="${w-m.r}" y2="${y}" stroke="var(--line)" opacity="0.45"/>
-        <text x="${m.l-3}" y="${y+3}" font-size="7" fill="var(--text-dim)" text-anchor="end" font-family="Space Mono,monospace">${v}</text>`;});
+        <text x="${m.l-3}" y="${y+3}" font-size="7" fill="var(--text-dim)" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">${v}</text>`;});
   g+=`<line x1="${mx(0)}" y1="${m.t}" x2="${mx(0)}" y2="${h-m.b}" stroke="var(--line)" stroke-dasharray="2,2"/>`;
-  [-800,-400,0,400,800].forEach(v=>g+=`<text x="${mx(v)}" y="${h-10}" font-size="7" fill="var(--text-dim)" text-anchor="middle" font-family="Space Mono,monospace">${v}</text>`);
-  g+=`<text x="${(w+m.l-m.r)/2}" y="${h-1}" font-size="6.5" fill="var(--silver-dim)" text-anchor="middle" font-family="Space Mono,monospace">REB &#8592; SHAFT SPEED mm/s &#8594; COMP</text>`;
+  [-800,-400,0,400,800].forEach(v=>g+=`<text x="${mx(v)}" y="${h-10}" font-size="7" fill="var(--text-dim)" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">${v}</text>`);
+  g+=`<text x="${(w+m.l-m.r)/2}" y="${h-1}" font-size="6.5" fill="var(--silver-dim)" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">REB &#8592; SHAFT SPEED mm/s &#8594; COMP</text>`;
 
   active().forEach(c=>{
     const cp=[],rp=[];
     for(let v=0;v<=800;v+=16){
-      cp.push([mx(v),my(Math.min(compForce(v,c.s),yb))]);
-      rp.push([mx(-v),my(Math.min(rebForce(v,c.s),yb))]);
+      cp.push([mx(v),my(compForce(v,c.s))]);
+      rp.push([mx(-v),my(rebForce(v,c.s))]);
     }
     rp.reverse();
     const on = c.id===editing;
@@ -1171,7 +1216,7 @@ function drawMinis(){ drawMini('T'); drawMini('C'); }
 /* ============ AMBIENT BAR ============ */
 function drawAmbBar(){
   const el=document.getElementById('ambBar'); if(!el) return;
-  const w=300,h=26, lo=-10, hi=105;
+  const w=300,h=35, lo=-10, hi=105;   // NORMAL label sits on its own line below the end labels so they never overlap
   const px=f=>10+(f-lo)/(hi-lo)*(w-20);
   const a=cur().ambF;
   let g='';
@@ -1181,41 +1226,47 @@ function drawAmbBar(){
       </linearGradient></defs>`;
   g+=`<rect x="10" y="6" width="${w-20}" height="7" rx="3.5" fill="url(#ambg)" opacity="0.55"/>`;
   g+=`<rect x="${px(60)}" y="4" width="${px(80)-px(60)}" height="11" rx="3" fill="none" stroke="#e7e9ee" stroke-width="1" opacity="0.75"/>`;
-  g+=`<text x="${(px(60)+px(80))/2}" y="24" font-size="7.5" fill="var(--text-dim)" text-anchor="middle" font-family="Space Mono,monospace">NORMAL 60&#8211;80&#8457; / 16&#8211;27&#176;C</text>`;
-  g+=`<text x="10" y="24" font-size="7.5" fill="var(--text-dim)" font-family="Space Mono,monospace">-10&#8457;/-23&#176;C</text>`;
-  g+=`<text x="${w-10}" y="24" font-size="7.5" fill="var(--text-dim)" text-anchor="end" font-family="Space Mono,monospace">105&#8457;/41&#176;C</text>`;
+  g+=`<text x="${(px(60)+px(80))/2}" y="33" font-size="7.5" fill="var(--text-dim)" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">NORMAL 60&#8211;80&#8457; / 16&#8211;27&#176;C</text>`;
+  g+=`<text x="10" y="24" font-size="7.5" fill="var(--text-dim)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">-10&#8457;/-23&#176;C</text>`;
+  g+=`<text x="${w-10}" y="24" font-size="7.5" fill="var(--text-dim)" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">105&#8457;/41&#176;C</text>`;
   g+=`<polygon points="${px(a)},2 ${px(a)-4},-4 ${px(a)+4},-4" fill="#fff"/>`;
   g+=`<line x1="${px(a)}" y1="2" x2="${px(a)}" y2="16" stroke="#fff" stroke-width="1.6"/>`;
   el.innerHTML=g;
 }
 
+/* A setup's colour mixed toward the body ink, so pale swatches stay readable as text. */
+const ink = col => 'color-mix(in srgb, '+col+' 50%, var(--text))';
+
 /* ============ PANEL A ============ */
 function drawA(){
-  const w=660,h=320, xa=-800,xb=800, ya=0,yb=2400;
+  const w=660,h=320, xa=-800,xb=800, ya=0,yb=dampAxisTop(active().map(c=>c.s));
   let s='';
   if(document.getElementById('cavChk').checked){
     const yc=Y(CAV_N,ya,yb,h);
     s+=`<rect x="${M.l}" y="${M.t}" width="${w-M.l-M.r}" height="${yc-M.t}" fill="var(--caution)" opacity="0.07"/>
         <line x1="${M.l}" y1="${yc}" x2="${w-M.r}" y2="${yc}" stroke="var(--caution)" stroke-width="1" stroke-dasharray="4,4" opacity="0.65"/>
-        <text x="${w-M.r-4}" y="${yc-6}" font-size="9" fill="var(--caution)" text-anchor="end" font-family="Space Mono,monospace">CAVITATION / HARSHNESS RISK</text>`;
+        <text x="${w-M.r-4}" y="${yc-6}" font-size="9" fill="var(--caution)" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">CAVITATION / HARSHNESS RISK</text>`;
   }
   s+=axes(w,h,xa,xb,ya,yb,'Shaft speed (mm/s)   rebound ← 0 → compression','Damping force (N)',
-    [-800,-400,0,400,800],[0,600,1200,1800,2400]);
+    [-800,-400,0,400,800],quarterTicks(yb));
   s+=`<line x1="${X(0,xa,xb,w)}" y1="${M.t}" x2="${X(0,xa,xb,w)}" y2="${h-M.b}" stroke="var(--line)" stroke-dasharray="3,3"/>`;
 
   active().forEach(c=>{
     const cp=[],rp=[];
     for(let v=0;v<=800;v+=8){
-      cp.push([X(v,xa,xb,w),Y(Math.min(compForce(v,c.s),yb),ya,yb,h)]);
-      rp.push([X(-v,xa,xb,w),Y(Math.min(rebForce(v,c.s),yb),ya,yb,h)]);
+      cp.push([X(v,xa,xb,w),Y(compForce(v,c.s),ya,yb,h)]);
+      rp.push([X(-v,xa,xb,w),Y(rebForce(v,c.s),ya,yb,h)]);
     }
     rp.reverse();
     const da=c.dash?`stroke-dasharray="${c.dash}"`:'';
     const pu=c.id===pulseId?' class="pulse"':'';
     s+=`<path${pu} d="${P(cp)}" fill="none" stroke="${c.color}" stroke-width="2.3" ${da} stroke-linecap="round"/>`;
     s+=`<path${pu} d="${P(rp)}" fill="none" stroke="${c.color}" stroke-width="2.3" ${da} stroke-linecap="round" opacity="0.6"/>`;
-    const kx=X(c.s.cross,xa,xb,w), ky=Y(compForce(c.s.cross,c.s),ya,yb,h);
-    s+=`<circle cx="${kx}" cy="${ky}" r="3" fill="var(--bg)" stroke="${c.color}" stroke-width="1.5"/>`;
+    const knee=compKnee(c.s);            // where the stack actually opens for this oil and temperature
+    if(knee<=800){
+      const kx=X(knee,xa,xb,w), ky=Y(compForce(knee,c.s),ya,yb,h);
+      s+=`<circle cx="${kx}" cy="${ky}" r="3" fill="var(--bg)" stroke="${c.color}" stroke-width="1.5"/>`;
+    }
   });
   const svgA = document.getElementById('chartA');
   svgA.setAttribute('viewBox','0 0 660 340');
@@ -1237,7 +1288,7 @@ function buildStatsA(){
       let d='';
       if(c.id!==0){ const p=(val-f(b))/f(b)*100;
         d=`<span class="delta ${p>=0?'up':'down'}">${p>=0?'+':''}${p.toFixed(0)}%</span>`;}
-      return `<div style="font-size:13px"><span style="color:${c.color}">${Math.round(val)} N</span>${d}</div>`;
+      return `<div style="font-size:13px"><span style="color:${ink(c.color)}">${Math.round(val)} N</span>${d}</div>`;
     }).join('');
     return v+'</div></div>';
   }).join('');
@@ -1282,6 +1333,10 @@ const gline = (a,b,w,op) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)
 
 function drawA3D(){
   const d = D3, base = CFG[editing].s, ff = sideForceFn();
+  /* Grow the force axis in 650 N steps (so 1950 N stays a tick) if the coldest corner
+     of any shown setup goes past 2600 N, rather than flattening the surface. */
+  const coldMax = Math.max(...active().map(c=>ff(d.VMAX, Object.assign({}, c.s, {ambF:F(d.TMIN), soak:0}))));
+  d.FMAX = Math.max(2600, Math.ceil(coldMax/650)*650);
   const NV = 8, NT = 7;
   const svgEl = document.getElementById('chartA');
   svgEl.setAttribute('viewBox', '0 0 ' + d.W + ' ' + d.H);
@@ -1384,7 +1439,7 @@ function drawA3D(){
     labelBoxes.push(ly);
     const tag = onSurface ? '' : ' (ref.)';
     const lx = Math.min(e[0]+7, d.W-8);
-    s += `<text x="${lx}" y="${ly+3}" font-size="9" fill="${c.color}" font-family="Space Mono,monospace" text-anchor="${lx > d.W-90 ? 'end' : 'start'}">${c.name}${tag} &#183; ${Math.round(t)}&#176;C / ${F(t)}&#8457;</text>`;
+    s += `<text x="${lx}" y="${ly+3}" font-size="9" fill="${c.color}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" text-anchor="${lx > d.W-90 ? 'end' : 'start'}">${c.name}${tag} &#183; ${Math.round(t)}&#176;C / ${F(t)}&#8457;</text>`;
   });
 
   const axis=(a,b)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--silver)" stroke-width="1.7"/>`;
@@ -1395,10 +1450,10 @@ function drawA3D(){
   [0,200,400,600,800].forEach(v=>{
     const u=v/d.VMAX, pA=proj(u,nearW,0), pB=[pA[0]+nX[0]*8, pA[1]+nX[1]*8];
     s += `<line x1="${pA[0]}" y1="${pA[1]}" x2="${pB[0]}" y2="${pB[1]}" stroke="${AXC}" stroke-width="1"/>`;
-    s += `<text x="${pB[0]+nX[0]*9}" y="${pB[1]+nX[1]*9+3.2}" font-size="9.5" fill="var(--text-dim)" text-anchor="${anchorFor(nX[0])}" font-family="Space Mono,monospace">${v}</text>`;
+    s += `<text x="${pB[0]+nX[0]*9}" y="${pB[1]+nX[1]*9+3.2}" font-size="9.5" fill="var(--text-dim)" text-anchor="${anchorFor(nX[0])}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">${v}</text>`;
   });
   const xm=proj(0.5,nearW,0);
-  s += `<text x="${xm[0]+nX[0]*40}" y="${xm[1]+nX[1]*40+4}" font-size="10.5" fill="var(--silver)" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" letter-spacing="1">X &#183; ${surfaceSide==='comp'?'COMPRESSION':'REBOUND'} SPEED (mm/s)</text>`;
+  s += `<text x="${xm[0]+nX[0]*40}" y="${xm[1]+nX[1]*40+4}" font-size="10.5" fill="var(--silver)" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="700" letter-spacing="1">X &#183; ${surfaceSide==='comp'?'COMPRESSION':'REBOUND'} SPEED (mm/s)</text>`;
 
   const ya0=proj(nearU,0,0), ya1=proj(nearU,1,0);
   const nY = outNormal(ya0, ya1, ref);
@@ -1406,25 +1461,25 @@ function drawA3D(){
   [0,20,40,60,70].forEach(t=>{
     const wv=(t-d.TMIN)/(d.TMAX-d.TMIN), pA=proj(nearU,wv,0), pB=[pA[0]+nY[0]*8, pA[1]+nY[1]*8];
     s += `<line x1="${pA[0]}" y1="${pA[1]}" x2="${pB[0]}" y2="${pB[1]}" stroke="${AXC}" stroke-width="1"/>`;
-    s += `<text x="${pB[0]+nY[0]*9}" y="${pB[1]+nY[1]*9+3.2}" font-size="9.5" fill="var(--text-dim)" text-anchor="${anchorFor(nY[0])}" font-family="Space Mono,monospace">${t}&#176;C/${F(t)}&#8457;</text>`;
+    s += `<text x="${pB[0]+nY[0]*9}" y="${pB[1]+nY[1]*9+3.2}" font-size="9.5" fill="var(--text-dim)" text-anchor="${anchorFor(nY[0])}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">${t}&#176;C/${F(t)}&#8457;</text>`;
   });
   const ym=proj(nearU,0.5,0);
-  s += `<text x="${ym[0]+nY[0]*52}" y="${ym[1]+nY[1]*52+4}" font-size="10.5" fill="var(--silver)" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" letter-spacing="1">Y &#183; OIL TEMPERATURE</text>`;
+  s += `<text x="${ym[0]+nY[0]*52}" y="${ym[1]+nY[1]*52+4}" font-size="10.5" fill="var(--silver)" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="700" letter-spacing="1">Y &#183; OIL TEMPERATURE</text>`;
 
   let zCorner=[0,0], bestX=Infinity;
   [[0,0],[1,0],[0,1],[1,1]].forEach(c=>{ const px=proj(c[0],c[1],0)[0]; if(px<bestX){bestX=px; zCorner=c;} });
   const za0=proj(zCorner[0],zCorner[1],0), za1=proj(zCorner[0],zCorner[1],1);
   const nZ = outNormal(za0, za1, ref);
   s += axis(za0, za1);
-  [0,650,1300,1950,2600].forEach(fv=>{
+  Array.from({length:d.FMAX/650+1},(_,i)=>i*650).forEach(fv=>{
     const z=fv/d.FMAX, pA=proj(zCorner[0],zCorner[1],z), pB=[pA[0]+nZ[0]*7, pA[1]+nZ[1]*7];
     s += `<line x1="${pA[0]}" y1="${pA[1]}" x2="${pB[0]}" y2="${pB[1]}" stroke="${AXC}" stroke-width="1"/>`;
-    s += `<text x="${pB[0]+nZ[0]*4}" y="${pB[1]+3}" font-size="9.5" fill="${fv===1950?'var(--caution)':'var(--text-dim)'}" text-anchor="${anchorFor(nZ[0])}" font-family="Space Mono,monospace">${fv}${fv===1950?' \u26A0':''}</text>`;
+    s += `<text x="${pB[0]+nZ[0]*4}" y="${pB[1]+3}" font-size="9.5" fill="${fv===1950?'var(--caution)':'var(--text-dim)'}" text-anchor="${anchorFor(nZ[0])}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">${fv}${fv===1950?' \u26A0':''}</text>`;
   });
-  s += `<text x="${za1[0]+nZ[0]*6}" y="${za1[1]-14}" font-size="10.5" fill="var(--silver)" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" letter-spacing="1">Z &#183; FORCE (N)</text>`;
+  s += `<text x="${za1[0]+nZ[0]*6}" y="${za1[1]-14}" font-size="10.5" fill="var(--silver)" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="700" letter-spacing="1">Z &#183; FORCE (N)</text>`;
 
   const deg = ((Math.round(d.az*180/Math.PI) % 360) + 360) % 360;
-  s += `<text x="${d.W-6}" y="14" font-size="9" fill="var(--text-dim)" text-anchor="end" font-family="Space Mono,monospace">VIEW ${deg}&#176;${Math.abs(d.az-AZ_HOME)<1e-6?' (HOME)':''}</text>`;
+  s += `<text x="${d.W-6}" y="14" font-size="9" fill="var(--text-dim)" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">VIEW ${deg}&#176;${Math.abs(d.az-AZ_HOME)<1e-6?' (HOME)':''}</text>`;
 
   if(hoverPt){
     const p = hoverPt;
@@ -1437,8 +1492,8 @@ function drawA3D(){
     s += `<circle cx="${pp[0]}" cy="${pp[1]}" r="2" fill="#fff"/>`;
     const boxW=168, bx=Math.min(Math.max(pp[0]-boxW/2,4), d.W-boxW-4), by=Math.max(pp[1]-46,4);
     s += `<rect x="${bx}" y="${by}" width="${boxW}" height="34" rx="6" fill="#0a0d12" stroke="#fff" stroke-opacity="0.35"/>`;
-    s += `<text x="${bx+8}" y="${by+14}" font-size="9.5" fill="#fff" font-family="Space Mono,monospace">${p.v} mm/s &#183; ${p.t}&#176;C / ${F(p.t)}&#8457;</text>`;
-    s += `<text x="${bx+8}" y="${by+27}" font-size="10.5" fill="#F0C766" font-family="Space Mono,monospace" font-weight="700">${Math.round(fv)} N</text>`;
+    s += `<text x="${bx+8}" y="${by+14}" font-size="9.5" fill="#fff" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">${p.v} mm/s &#183; ${p.t}&#176;C / ${F(p.t)}&#8457;</text>`;
+    s += `<text x="${bx+8}" y="${by+27}" font-size="10.5" fill="#F0C766" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-weight="700">${Math.round(fv)} N</text>`;
   }
 
   svgEl.innerHTML = s;
@@ -1455,7 +1510,7 @@ function updateLegend3D(){
   legendMaxLabel.textContent = D3.FMAX + ' N';
   const c=CFG[editing];
   note.innerHTML = 'The shaded surface is built entirely from <b style="color:'+c.color+'">'+c.name+
-    '</b>\\u2019s own clicker settings, swept across every oil temperature. Other setups appear only as thin reference ridges — their line matches their own settings, but the surface underneath them still belongs to '+c.name+'.';
+    '</b>\u2019s own clicker settings, swept across every oil temperature. Other setups appear only as thin reference ridges — their line matches their own settings, but the surface underneath them still belongs to '+c.name+'.';
 }
 
 function svgLocal(svg, evt){
@@ -1487,18 +1542,19 @@ function clear3DPointer(){ if(hoverPt){ hoverPt=null; drawA3D(); } }
 
 /* ============ PANEL B ============ */
 function drawB(){
-  const w=660,h=320, xa=0,xb=TRAVEL, ya=0,yb=8000;
+  const w=660,h=320, xa=0,xb=TRAVEL, ya=0,
+    yb=axisTop(Math.max(...active().map(c=>springF(TRAVEL,c.s)+stiction(c.s)+hboF(TRAVEL,c.s))), SPRING_AXIS_MIN, SPRING_AXIS_STEP);
   const zs=X(TRAVEL-25,xa,xb,w), ze=X(TRAVEL,xa,xb,w);
   let s=`<rect x="${zs}" y="${M.t}" width="${ze-zs}" height="${h-M.t-M.b}" fill="var(--comp)" opacity="0.08"/>
-         <text x="${zs+5}" y="${M.t+12}" font-size="9" fill="var(--comp)" font-family="Space Mono,monospace">HBO ZONE</text>`;
+         <text x="${zs+5}" y="${M.t+12}" font-size="9" fill="var(--comp)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">HBO ZONE</text>`;
   s+=axes(w,h,xa,xb,ya,yb,'Fork travel (mm)   0 = topped out, 170 = bottomed','Force (N)',
-    [0,40,80,120,160],[0,2000,4000,6000,8000]);
+    [0,40,80,120,160],quarterTicks(yb));
   active().forEach(c=>{
     const sp=[],tp=[];
     for(let x=0;x<=TRAVEL;x+=2){
       const f=springF(x,c.s)+stiction(c.s);
-      sp.push([X(x,xa,xb,w),Y(Math.min(f,yb),ya,yb,h)]);
-      tp.push([X(x,xa,xb,w),Y(Math.min(f+hboF(x,c.s),yb),ya,yb,h)]);
+      sp.push([X(x,xa,xb,w),Y(f,ya,yb,h)]);
+      tp.push([X(x,xa,xb,w),Y(f+hboF(x,c.s),ya,yb,h)]);
     }
     const da=c.dash?`stroke-dasharray="${c.dash}"`:'';
     s+=`<path d="${P(sp)}" fill="none" stroke="${c.color}" stroke-width="1.8" ${da} opacity="0.45"/>`;
@@ -1519,7 +1575,7 @@ function drawB(){
       const val=f(c.s); let d='';
       if(c.id!==0 && f(b)>0){const p=(val-f(b))/f(b)*100;
         d=`<span class="delta ${p>=0?'up':'down'}">${p>=0?'+':''}${p.toFixed(0)}%</span>`;}
-      return `<div style="font-size:13px"><span style="color:${c.color}">${Math.round(val)}${u||' N'}</span>${d}</div>`;
+      return `<div style="font-size:13px"><span style="color:${ink(c.color)}">${Math.round(val)}${u||' N'}</span>${d}</div>`;
     }).join('');
     return v+'</div></div>';
   }).join('');
@@ -1553,7 +1609,7 @@ function buildLegends(){
 function buildStyleControls(){
   const c = CFG[editing];
   swatchPicker.innerHTML = PALETTE.map(col=>
-    `<button class="sw ${col.toLowerCase()===c.color.toLowerCase()?'sel':''}" data-col="${col}" style="background:${col}"></button>`).join('');
+    `<button class="sw ${col.toLowerCase()===c.color.toLowerCase()?'sel':''}" data-col="${col}" style="background:${col}" aria-label="Line colour ${col}" aria-pressed="${col.toLowerCase()===c.color.toLowerCase()}"></button>`).join('');
   swatchPicker.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{
     CFG[editing].color=b.dataset.col; syncUI(); render();}));
   customColor.value = c.color;
@@ -1590,14 +1646,14 @@ function syncUI(){
   psi.value=s.psi; psiVal.textContent=s.psi+' psi';
   
   spacerVal.textContent=(s.spacers>0?'+':'')+s.spacers.toFixed(1);
-  spacerVal.style.color = s.spacers<0 ? '#B8763F' : 'var(--spring)';
+  spacerVal.style.color = s.spacers<0 ? 'var(--hot)' : 'var(--spring)';
   nokenBadge.classList.toggle('on', s.spacers<0);
   document.querySelectorAll('#speedSeg button').forEach(b=>
     b.classList.toggle('active', b.dataset.speed===s.speed));
   cfgNote.textContent = c.note || '';
   cfgNote.style.display = c.note ? '' : 'none';
   springScopeName.textContent = c.name;
-  springScopeName.style.color = c.color;
+  springScopeName.style.color = ink(c.color);
   enableChk.checked=c.on;
   enableChk.disabled=(c.id===0);
   enableTxt.textContent = c.id===0 ? 'Baseline always shown' : 'Show on chart';
@@ -1618,13 +1674,13 @@ function syncUI(){
 
   const nu = nuOf(s), nu20 = cSt(s.oil, 20), ratio = nu/nu20;
   viscVal.textContent = nu.toFixed(1) + ' cSt';
-  viscVal.style.color = ratio>1.25 ? '#4A7A8C' : ratio<0.8 ? '#B8763F' : 'var(--spring)';
+  viscVal.style.color = ratio>1.25 ? 'var(--cold)' : ratio<0.8 ? 'var(--hot)' : 'var(--spring)';
 
   const OT = oilTemp(s);
   tempHint.textContent = OT<12
-    ? 'Cold. This oil is ' + ratio.toFixed(2) + 'x its 20 C thickness - low-speed damping climbs and the fork feels harsh off the top.'
+    ? 'Cold. This oil is ' + ratio.toFixed(2) + 'x its 20 \u00B0C / 68 \u00B0F thickness - low-speed damping climbs and the fork feels harsh off the top.'
     : OT>45
-    ? 'Hot after a long descent. Down to ' + ratio.toFixed(2) + 'x its 20 C thickness - this is where damping fades and the fork starts to wallow.'
+    ? 'Hot after a long descent. Down to ' + ratio.toFixed(2) + 'x its 20 \u00B0C / 68 \u00B0F thickness - this is where damping fades and the fork starts to wallow.'
     : 'Around workshop ambient. Where most setups get dialled in.';
 }
 
@@ -1646,7 +1702,7 @@ document.querySelectorAll('.card-head').forEach(b=>b.addEventListener('click',()
   document.getElementById(id).addEventListener('input',e=>{
     cur()[key]=+e.target.value;
     document.getElementById(id+'Val').textContent=fmt(e.target.value);
-    if(id==='temp') syncUI();
+    if(id==='temp' || id==='amb' || id==='cross') syncUI();   // these drive other readouts (oil temp, viscosity, hint, linked rebound)
     render();
   });
 });
@@ -1708,7 +1764,7 @@ function openPanels(ids){
 qlOil.addEventListener('click', ()=>{
   runSweep=false; runBtn.textContent='Simulate 5 runs \u2014 heat build'; runBtn.style.opacity=1;
   const shared = {LSC:11, HSC:3, LSR:10, HSR:3, bleed:4, cross:150,
-                  psi:100, spacers:1, speed:'med', ambF:95, soak:0, bath:0, alt:0};
+                  psi:100, spacers:1, speed:'med', ambF:95, soak:0, bath:0};
   CFG[0].name='MID-VI OIL';  CFG[0].color='#C9A227'; CFG[0].dash='';
   CFG[0].note='Motorex Racing Fork 10, VI 200 \u2014 the middle of the pack.';
   CFG[0].on=true; CFG[0].s=Object.assign(blank(), shared, {oil:IDX('Motorex Racing Fork 10')});
@@ -1727,7 +1783,7 @@ qlOil.addEventListener('click', ()=>{
 qlTokens.addEventListener('click', ()=>{
   runSweep=false; runBtn.textContent='Simulate 5 runs \u2014 heat build'; runBtn.style.opacity=1;
   const shared = {LSC:11, HSC:3, LSR:10, HSR:3, bleed:4, cross:150,
-                  oil:DEFAULT_OIL, ambF:68, soak:0, speed:'med', bath:0, psi:100, alt:0};
+                  oil:DEFAULT_OIL, ambF:68, soak:0, speed:'med', bath:0, psi:100};
   CFG[0].name='STANDARD';   CFG[0].color='#C9A227'; CFG[0].dash='';
   CFG[0].note='1.0 tokens \u2014 a normal progressive setup.';
   CFG[0].on=true; CFG[0].s=Object.assign(blank(), shared, {spacers:1});
@@ -1746,48 +1802,54 @@ qlTokens.addEventListener('click', ()=>{
 qlTemp.addEventListener('click', ()=>{
   runSweep=false; runBtn.textContent='Simulate 5 runs \u2014 heat build'; runBtn.style.opacity=1;
   const shared = {LSC:11, HSC:3, LSR:10, HSR:3, bleed:4, cross:150,
-                  oil:DEFAULT_OIL, spacers:1, psi:100, speed:'med', bath:0, soak:0, alt:0};
+                  oil:DEFAULT_OIL, spacers:1, psi:100, speed:'med', bath:0, soak:0};
   CFG[0].name='NORMAL 68\u00B0F';  CFG[0].color='#C9A227'; CFG[0].dash='';
-  CFG[0].note='A mild trailside morning \u2014 no heat soak either.';
+  CFG[0].note='A mild trailside morning, 68 \u00B0F / 20 \u00B0C \u2014 no heat soak either.';
   CFG[0].on=true; CFG[0].s=Object.assign(blank(), shared, {ambF:68});
 
   CFG[1].name='COLD 15\u00B0F';  CFG[1].color='#4A7A8C'; CFG[1].dash='7,5';
-  CFG[1].note='Below freezing \u2014 same fork, same clicks, oil just got stiff.';
+  CFG[1].note='Below freezing, 15 \u00B0F / \u22129 \u00B0C \u2014 same fork, same clicks, oil just got stiff.';
   CFG[1].on=true; CFG[1].s=Object.assign(blank(), shared, {ambF:15});
 
   CFG[2].name='HOT 100\u00B0F'; CFG[2].color='#8C3A1E'; CFG[2].dash='2,3.5';
-  CFG[2].note='Desert summer \u2014 oil is already thin before a single run of heat soak.';
+  CFG[2].note='Desert summer, 100 \u00B0F / 38 \u00B0C \u2014 oil is already thin before a single run of heat soak.';
   CFG[2].on=true; CFG[2].s=Object.assign(blank(), shared, {ambF:100});
 
   editing=0; syncUI(); openPanels(['card-a']); render();
 });
 
 /* ============ DEMO SCENARIO ============ */
-const IDX = n => OILS.findIndex(o=>o.n===n);
+/* Presets find oils by exact name. If an oil is renamed, fall back to the default
+   oil and warn in the console instead of crashing the preset. */
+const IDX = n => {
+  const i = OILS.findIndex(o=>o.n===n);
+  if(i<0){ console.warn('Preset oil not found: ' + n + ' (using the default oil)'); return DEFAULT_OIL; }
+  return i;
+};
 function loadDemo(){
   CFG[0].name='GARAGE · 68°F';
-  CFG[0].note='Fresh setup, 68 °F ambient, no heat soak, mid-VI Motorex 10wt, one token.';
+  CFG[0].note='Fresh setup, 68 °F / 20 °C ambient, no heat soak, mid-VI Motorex 10wt, one token.';
   CFG[0].on=true;
   CFG[0].s=Object.assign(blank(),{
     LSC:12, HSC:3, LSR:11, HSR:3,
     oil:IDX('Motorex Racing Fork 10'), ambF:68, soak:0, bleed:4, cross:150,
-    psi:100, spacers:1, speed:'med', bath:0, alt:0});
+    psi:100, spacers:1, speed:'med', bath:0});
 
   CFG[1].name='RUN 4 — HOT';
-  CFG[1].note='Same clicks, same bike. 86 °F desert ambient plus four laps of heat soak, on low-VI oil.';
+  CFG[1].note='Same clicks, same bike. 86 °F / 30 °C desert ambient plus four laps of heat soak, on low-VI oil.';
   CFG[1].on=true;
   CFG[1].s=Object.assign(blank(),{
     LSC:12, HSC:3, LSR:11, HSR:3,
-    oil:IDX('Bel-Ray Fork Oil 10wt'), ambF:86, soak:28, bleed:4, cross:150,
-    psi:100, spacers:1, speed:'fast', bath:0, alt:0});
+    oil:IDX('Bel-Ray Fork Oil 10wt'), ambF:86, soak:Math.round(soakAfterRuns(4)), bleed:4, cross:150,
+    psi:100, spacers:1, speed:'fast', bath:0});
 
   CFG[2].name='NOKEN + HIGH VI';
-  CFG[2].note='72 °F ambient, moderate soak. Negative token for a coil-like curve, high-VI oil, opened low speed and firmer high speed.';
+  CFG[2].note='72 °F / 22 °C ambient, moderate soak. Negative token for a coil-like curve, high-VI oil, opened low speed and firmer high speed.';
   CFG[2].on=true;
   CFG[2].s=Object.assign(blank(),{
     LSC:6, HSC:5, LSR:8, HSR:4,
     oil:IDX('RockShox 10wt (Torco 15)'), ambF:72, soak:16, bleed:7, cross:190,
-    psi:106, spacers:-1, speed:'fast', bath:1, alt:0});
+    psi:106, spacers:-1, speed:'fast', bath:1});
 
   editing=0; syncUI(); render();
   document.getElementById('card-convo').classList.remove('collapsed');
@@ -1797,8 +1859,9 @@ demoBtn.addEventListener('click', loadDemo);
 /* ============ CONVERSATION ============ */
 function pct(a,b){ return (a-b)/b*100; }
 function say(n){ return (n>=0?'+':'') + n.toFixed(0) + '%'; }
-function tag(c){ return '<span class="nm" style="color:'+c.color+'">'+c.name+'</span>'; }
+function tag(c){ return '<span class="nm" style="color:'+ink(c.color)+'">'+c.name+'</span>'; }
 
+let eliOpen = false;   // whether the plain-English box is open; survives re-renders
 function buildConversation(){
   const A = active();
   if(A.length<2){
@@ -1864,13 +1927,12 @@ function buildConversation(){
     else if(ratio>1.1) h += ' — compression dominates, which can feel harsh and lively rather than settled. ';
     else h += '. ';
 
-    if(s.spacers!==bs.spacers || s.psi!==bs.psi || s.alt!==bs.alt){
+    if(s.spacers!==bs.spacers || s.psi!==bs.psi){
       if(s.spacers<0)
         h += 'On the spring side it is running <b>' + s.spacers.toFixed(1) + ' tokens</b> — a Noken-style high-volume cap. That flattens the curve toward coil-like, so mid-stroke gets more usable and the fork stops ramping so hard at the end. ';
       else if(s.spacers!==bs.spacers)
         h += 'Tokens at ' + s.spacers.toFixed(1) + ' vs ' + bs.spacers.toFixed(1) + ' make the spring ' + (s.spacers>bs.spacers?'more progressive':'more linear') + '. ';
       if(s.psi!==bs.psi) h += 'Air is ' + s.psi + ' psi against ' + bs.psi + '. ';
-      if(s.alt!==bs.alt) h += 'Running at ' + s.alt + ' ft altitude adds effective gauge pressure. ';
     }
     const bot = springF(TRAVEL,s)+hboF(TRAVEL,s), botb = springF(TRAVEL,bs)+hboF(TRAVEL,bs);
     h += 'Force at full bottom comes out <b>' + Math.round(bot) + ' N</b> (' + say(pct(bot,botb)) + '), with HBO contributing ' +
@@ -1887,7 +1949,11 @@ function buildConversation(){
     h += sw.map(r=>'Run ' + r.n + ' at ' + fmtTemp(oilTemp(r.s)) + ' gives ' + Math.round(compForce(100,r.s)) + ' N low-speed').join('; ') + '. ';
     const d1=compForce(100,sw[0].s), d5=compForce(100,sw[4].s);
     h += 'That is a <b>' + say(pct(d5,d1)) + '</b> change in low-speed compression across the day, with nobody touching a dial. ';
-    h += 'High speed only moves ' + say(pct(compForce(600,sw[4].s), compForce(600,sw[0].s))) + ' over the same span — heat robs support long before it robs big-hit control, which is why a tired fork feels vague rather than soft. ';
+    const hsFade = pct(compForce(600,sw[4].s), compForce(600,sw[0].s)), lsFade = pct(d5,d1);
+    h += 'High speed moves ' + say(hsFade) + ' over the same span' +
+         (Math.abs(hsFade) < 0.8*Math.abs(lsFade)
+           ? ' — heat takes a bigger share of the low-speed support than of the big-hit control, which is why a tired fork feels vague rather than simply soft. '
+           : ' — on this setup heat takes nearly as much from big-hit control as from low-speed support, so the whole fork softens. ');
     const r1=rebForce(100,sw[0].s), r5=rebForce(100,sw[4].s);
     h += 'Rebound fades alongside it: ' + Math.round(r1) + ' N down to ' + Math.round(r5) + ' N at 100 mm/s (' + say(pct(r5,r1)) + '). ';
     h += 'Both circuits thinning at once is what makes a heat-soaked fork feel loose in <em>both</em> directions — less support going in, less control coming back out. ';
@@ -1903,15 +1969,17 @@ function buildConversation(){
   }
   h += 'There is no setting here that wins everywhere. Support costs compliance, bottoming resistance costs bump absorption, and consistency costs peak performance. Pick which one you are willing to lose.</p>';
 
-  h += '<button class="eli-link" id="eliLink">&#9662; Explain it to me like I\'m 10</button>';
-  h += '<div class="eli-box" id="eliBox">' + buildELI() + '</div>';
+  const ELI_OPEN_LABEL = '&#9652; Hide the plain-English version', ELI_CLOSED_LABEL = '&#9662; Explain it to me like I\'m 10';
+  h += '<button class="eli-link" id="eliLink" aria-expanded="' + eliOpen + '">' + (eliOpen ? ELI_OPEN_LABEL : ELI_CLOSED_LABEL) + '</button>';
+  h += '<div class="eli-box' + (eliOpen ? ' show' : '') + '" id="eliBox">' + buildELI() + '</div>';
 
   convoBody.innerHTML = h;
   const lk = document.getElementById('eliLink');
   lk.addEventListener('click', ()=>{
-    const box = document.getElementById('eliBox');
-    box.classList.toggle('show');
-    lk.innerHTML = (box.classList.contains('show') ? '&#9652; Hide the plain-English version' : '&#9662; Explain it to me like I\'m 10');
+    eliOpen = !eliOpen;                       // remembered, so moving a slider doesn't close the box
+    document.getElementById('eliBox').classList.toggle('show', eliOpen);
+    lk.setAttribute('aria-expanded', eliOpen);
+    lk.innerHTML = eliOpen ? ELI_OPEN_LABEL : ELI_CLOSED_LABEL;
   });
 }
 
@@ -1927,7 +1995,10 @@ function buildELI(){
 
   h += '<h5>Up = how hard it fights back</h5><p>Measured in newtons. Roughly speaking, 1000 N is about the weight of a small motorbike sitting on it. Right now your setup peaks at about <b>' + Math.round(peak) + ' N</b> at the fastest shaft speed on the chart.</p>';
 
-  h += '<h5>Why the line has a kink in it</h5><p>Follow the compression side. It climbs steeply, then bends around <b>' + s.cross + ' mm/s</b> and rises more gently after that. That bend is the <b>crossover</b>. Below it, oil is squeezing through one small fixed hole and resistance piles up fast. Above it, the pressure gets high enough to bend little steel discs out of the way, opening a much bigger escape route. That is the fork\u2019s safety valve — it stops a big hit from feeling like hitting concrete.</p>';
+  const knee = compKnee(s);
+  h += '<h5>Why the line has a kink in it</h5><p>Follow the compression side. It climbs steeply, then ' +
+       (knee <= 800 ? 'bends around <b>' + Math.round(knee) + ' mm/s</b> and rises more gently after that.'
+                    : 'keeps climbing in a straight line: the oil is so thin right now that the bend would come at about <b>' + Math.round(knee) + ' mm/s</b>, past the edge of the chart.') + ' That bend is the <b>crossover</b>. Below it, oil is squeezing through one small fixed hole and resistance piles up fast. Above it, the pressure gets high enough to bend little steel discs out of the way, opening a second escape route. That is the fork\u2019s safety valve — it stops a big hit from feeling like hitting concrete. The discs open at a set push, so thin hot oil has to move faster before the bend arrives, and thick cold oil bends sooner.</p>';
 
   h += '<h5>The dark band across the top</h5><p>Push a damper past roughly <b>' + CAV_N + ' N</b> and the oil cannot get out of the way fast enough. It starts boiling into vapour bubbles instead of flowing. That is called cavitation, and the fork goes suddenly and unpredictably harsh. ';
   h += (peak >= CAV_N)
@@ -1940,11 +2011,11 @@ function buildELI(){
 
   if(runSweep){
     const sw = sweepConfigs();
-    h += '<h5>That stack of coloured lines</h5><p>Blue is run one, red is run five. They are all the <b>same fork with the same settings</b> — nobody touched a dial. The only thing that changed is the oil got hotter each run, from ' + fmtTemp(oilTemp(sw[0].s)) + ' up to ' + fmtTemp(oilTemp(sw[4].s)) + '. That fan of lines spreading downward <em>is</em> the fade, drawn out.</p>';
-    h += '<p>Notice they spread wide near the middle of the chart and squeeze back together out at the edges. Heat steals the fork\u2019s slow-speed support long before it touches its ability to handle big hits. That is why a fork four runs into a bike park day feels vague and wallowy rather than obviously soft — and it happens on both the compression and the rebound side at once, so the fork gets loose going in <em>and</em> coming back out.</p>';
+    h += '<h5>That stack of coloured lines</h5><p>The dim brass line is run one and the rust-red line is run five. They are all the <b>same fork with the same settings</b> — nobody touched a dial. The only thing that changed is the oil got hotter each run, from ' + fmtTemp(oilTemp(sw[0].s)) + ' up to ' + fmtTemp(oilTemp(sw[4].s)) + '. That fan of lines spreading downward <em>is</em> the fade, drawn out.</p>';
+    h += '<p>Compare the percentages, not just the gaps: heat takes a bigger share of the fork\u2019s slow-speed support than of its ability to handle big hits. That is why a fork four runs into a bike park day feels vague and wallowy rather than obviously soft — and it happens on both the compression and the rebound side at once, so the fork gets loose going in <em>and</em> coming back out.</p>';
   }
 
-  h += '<h5>Why nothing moves when you change air pressure</h5><p>Air pressure, tokens, and altitude do not appear on this chart at all, and that is on purpose. A fork has two separate systems doing two separate jobs. The <b>spring</b> — air and tokens — decides how hard it is to squash the fork and how far it goes. The <b>damper</b> — oil and clickers — decides how <em>fast</em> it is allowed to move. This chart is the damper only. To see your spring and token changes, look at <b>Panel B</b>, force against travel, further down the page.</p>';
+  h += '<h5>Why nothing moves when you change air pressure</h5><p>Air pressure and tokens do not appear on this chart at all, and that is on purpose. A fork has two separate systems doing two separate jobs. The <b>spring</b> — air and tokens — decides how hard it is to squash the fork and how far it goes. The <b>damper</b> — oil and clickers — decides how <em>fast</em> it is allowed to move. This chart is the damper only. To see your spring and token changes, look at <b>Panel B</b>, force against travel, further down the page.</p>';
 
   return h;
 }
@@ -1979,7 +2050,11 @@ function buildRunsCommentary(){
   const lsr1 = rebForce(100,  sw[0].s), lsr5 = rebForce(100,  sw[4].s);
   const pk1  = compForce(800, sw[0].s), pk5  = compForce(800, sw[4].s);
 
-  const psiHot = s.psi * (273.15 + t5) / (273.15 + t1);
+  // Gas law on ABSOLUTE pressure and kelvin, then back to gauge.
+  const P_ATM_PSI = 14.6959;
+  const psiHot = (s.psi + P_ATM_PSI) * (273.15 + t5) / (273.15 + t1) - P_ATM_PSI;
+  const lsLoss = Math.abs(pct(lsc5, lsc1)), hsLoss = Math.abs(pct(hsc5, hsc1));
+  const hsMuchLess = hsLoss < 0.8*lsLoss;   // does high speed really fade much less than low speed here?
 
   let h = '';
 
@@ -2040,15 +2115,20 @@ function buildRunsCommentary(){
     + 'It is where most of the loss goes.<br>'
     + '<b>Mid speed (300 mm/s)</b> &mdash; ' + Math.round(msc1) + ' N to ' + Math.round(msc5) + ' N, '
     + say(pct(msc5, msc1)) + '.<br>'
-    + '<b>High speed (700 mm/s)</b> &mdash; ' + Math.round(hsc1) + ' N to ' + Math.round(hsc5) + ' N, only '
-    + say(pct(hsc5, hsc1)) + '. Square edges and hard landings barely notice.<br>'
+    + '<b>High speed (700 mm/s)</b> &mdash; ' + Math.round(hsc1) + ' N to ' + Math.round(hsc5) + ' N, '
+    + say(pct(hsc5, hsc1)) + '. ' + (hsMuchLess
+        ? 'Square edges and hard landings lose less, but they do lose some.'
+        : 'On this setup big hits lose nearly as much as low speed does.') + '<br>'
     + '<b>Rebound (100 mm/s)</b> &mdash; ' + Math.round(lsr1) + ' N to ' + Math.round(lsr5) + ' N, '
     + say(pct(lsr5, lsr1)) + '.</p>';
   h += '<p>The reason is where the oil is going. At low shaft speeds the flow is through a small fixed bleed '
     + 'orifice, close to laminar, and force tracks viscosity almost one-for-one. At high speeds the shims are '
-    + 'blown open, flow is turbulent through a much larger area, and viscosity barely matters &mdash; inertia does. '
-    + 'So heat guts the part of the damper the rider leans on constantly and leaves the part that only fires a '
-    + 'few times per run nearly intact.</p>';
+    + 'open, more of the oil goes through them, and that flow depends on viscosity far less &mdash; inertia matters more. '
+    + (hsMuchLess
+        ? 'So heat takes the most from the part of the damper the rider leans on constantly, and less from the part '
+          + 'that only fires a few times per run.</p>'
+        : 'Here, though, the oil is thin enough that the shims stay shut for more of the speed range, so the bleed '
+          + 'still carries much of the high-speed flow and heat reaches it too.</p>');
   h += '<p>And because compression and rebound both lose low-speed support at the same time, a heat-soaked fork '
     + 'does not read as "too soft." It reads as <em>vague</em>. Loose going in and loose coming back out, riding '
     + 'lower in its travel, steepening the head angle a degree or so, arriving at the bottom-out zone earlier '
@@ -2112,15 +2192,15 @@ function drawRunsChart(animate){
     return;
   }
 
-  const w=660,h=320, xa=-800,xb=800, ya=0,yb=2400;
   const sw = sweepConfigs();
+  const w=660,h=320, xa=-800,xb=800, ya=0,yb=dampAxisTop(sw.map(r=>r.s));
 
   let base = axes(w,h,xa,xb,ya,yb,'Shaft speed (mm/s)   rebound \u2190 0 \u2192 compression','Damping force (N)',
-    [-800,-400,0,400,800],[0,600,1200,1800,2400]);
+    [-800,-400,0,400,800],quarterTicks(yb));
   const yc = Y(CAV_N,ya,yb,h);
   base = `<rect x="${M.l}" y="${M.t}" width="${w-M.l-M.r}" height="${yc-M.t}" fill="var(--caution)" opacity="0.06"/>
     <line x1="${M.l}" y1="${yc}" x2="${w-M.r}" y2="${yc}" stroke="var(--caution)" stroke-width="1" stroke-dasharray="4,4" opacity="0.55"/>
-    <text x="${w-M.r-4}" y="${yc-6}" font-size="9" fill="var(--caution)" text-anchor="end" font-family="Space Mono,monospace">CAVITATION</text>` + base;
+    <text x="${w-M.r-4}" y="${yc-6}" font-size="9" fill="var(--caution)" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">CAVITATION</text>` + base;
   base += `<line x1="${X(0,xa,xb,w)}" y1="${M.t}" x2="${X(0,xa,xb,w)}" y2="${h-M.b}" stroke="var(--line)" stroke-dasharray="3,3"/>`;
 
   let paths = '';
@@ -2128,15 +2208,15 @@ function drawRunsChart(animate){
     const col = heatColor((r.n-1)/4);
     const cp=[],rp=[];
     for(let v=0;v<=800;v+=15){
-      cp.push([X(v,xa,xb,w),Y(Math.min(compForce(v,r.s),yb),ya,yb,h)]);
-      rp.push([X(-v,xa,xb,w),Y(Math.min(rebForce(v,r.s),yb),ya,yb,h)]);
+      cp.push([X(v,xa,xb,w),Y(compForce(v,r.s),ya,yb,h)]);
+      rp.push([X(-v,xa,xb,w),Y(rebForce(v,r.s),ya,yb,h)]);
     }
     rp.reverse();
     const e=cp[cp.length-1];
     paths += `<g id="runGroup${r.n}" style="opacity:0; transition:opacity .5s ease;">
       <path d="${P(cp)}" fill="none" stroke="${col}" stroke-width="2" opacity="0.95"/>
       <path d="${P(rp)}" fill="none" stroke="${col}" stroke-width="2" opacity="0.72"/>
-      <text x="${e[0]-4}" y="${e[1]-6}" font-size="9" fill="${col}" text-anchor="end" font-family="Space Mono,monospace">${LAP_NAMES[r.n-1]} &#183; ${Math.round(oilTemp(r.s))}&#176;C/${F(oilTemp(r.s))}&#8457;</text>
+      <text x="${e[0]-4}" y="${e[1]-6}" font-size="9" fill="${col}" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">${LAP_NAMES[r.n-1]} &#183; ${Math.round(oilTemp(r.s))}&#176;C/${F(oilTemp(r.s))}&#8457;</text>
     </g>`;
   });
 
@@ -2220,24 +2300,46 @@ function calcAltitudeDrift() {
   const elev_effect = (p1_abs - p_atm2) - p1_gauge;
   const temp_effect = ((p1_abs * (t2_r / t1_r)) - p_atm1) - p1_gauge;
 
-  const fmt = (v) => (v > 0 ? '+' : '') + v.toFixed(2);
-  
+  const fmt = (v) => (v > 0 ? '+' : '') + v.toFixed(2);   // signed, for the two change rows only
+
   document.getElementById('tblStartPsi').textContent = p1_gauge.toFixed(2);
   document.getElementById('tblAtmDelta').textContent = fmt(elev_effect);
   document.getElementById('tblTempDelta').textContent = fmt(temp_effect);
-  document.getElementById('tblFinalPsi').textContent = fmt(p2_gauge);
+  document.getElementById('tblFinalPsi').textContent = p2_gauge.toFixed(2);
 
-  const pct = Math.abs((p2_gauge - p1_gauge) / p1_gauge * 100).toFixed(1);
-  let context = `This <b>${Math.abs(p2_gauge - p1_gauge).toFixed(1)} psi</b> absolute shift represents a <b>${pct}%</b> change in ${activeComponentType === 'TIRE' ? '' : 'spring rate '}`;
-  
-  if (p1_gauge < 50) {
-    context += `Because tires run at low pressures, this is a massive change. You will feel a dramatic shift in traction, deflection, and compliance.`;
-  } else if (p1_gauge < 120) {
-    context += `For a fork air spring, this is noticeable to a sensitive rider but might only represent a few millimeters of ride height difference.`;
+  const shift = p2_gauge - p1_gauge;
+  const pctShift = Math.abs(shift / p1_gauge * 100).toFixed(1);
+  const dir = shift >= 0 ? 'higher' : 'lower';
+  let context;
+  if (activeComponentType === 'TIRE') {
+    context = `Your tire would read <b>${p2_gauge.toFixed(1)} psi</b> at the summit, ${Math.abs(shift).toFixed(1)} psi ${dir} (${pctShift}%). `
+      + `Gauge pressure is what holds a tire up, so this is a real change in grip and support. `
+      + (shift >= 0 ? `Let some air out at the trailhead to get back to your usual number.` : `Add a little at the trailhead to get back to your usual number.`);
   } else {
-    context += `For a high-pressure rear shock, this change is negligible and completely imperceptible on the trail.`;
+    // Split the reading change into its two causes. The elevation part is the gauge's
+    // reference (outside air) moving; it acts only on the small shaft area, so the spring barely changes.
+    // The temperature part changes the sealed air itself (absolute pressure), so it is a real spring change.
+    const part = activeComponentType === 'FORK' ? 'fork' : 'shock';
+    const tempPct = Math.abs(temp_effect / p1_abs * 100).toFixed(1);
+    context = `The gauge would read <b>${p2_gauge.toFixed(1)} psi</b>, ${Math.abs(shift).toFixed(1)} psi ${dir} than you set it. `
+      + `The change in elevation accounts for ${fmt(elev_effect)} psi of that and the change in temperature for ${fmt(temp_effect)} psi. `
+      + `The elevation part is mostly the gauge, not the spring: the outside air only pushes on the small shaft area. `
+      + (Math.abs(elev_effect) >= 0.05
+          ? (elev_effect > 0
+              ? `So don't let air out to get back to your home number; that would make the ${part} softer than it was at home. `
+              : `So don't top up to get back to your home number; that would make the ${part} firmer than it was at home. `)
+          : '')
+      + `The temperature part changes the sealed air itself by about ${tempPct}%, a small but real change in spring rate.`;
+    if (activeComponentType === 'FORK') {
+      // Air trapped in the lower legs at the starting elevation pushes on both stanchions.
+      const STANCHION_M = 0.035, PSI_PA = 6894.757;
+      const lowersN = (p_atm1 - p_atm2) * PSI_PA * 2 * Math.PI * Math.pow(STANCHION_M/2, 2);
+      if (Math.abs(lowersN) >= 5)
+        context += ` One fork-only effect does matter: air sealed in the lower legs at the starting elevation `
+          + (lowersN > 0 ? `pushes the fork out with roughly <b>${Math.round(lowersN)} N</b>` : `pulls the fork in with roughly <b>${Math.round(-lowersN)} N</b>`)
+          + ` on a 35 mm fork (an estimate from the pressure difference, not a measurement). Burp the lowers at the trailhead.`;
+    }
   }
-  
   document.getElementById('altContextHint').innerHTML = context;
 }
 
@@ -2277,5 +2379,3 @@ calcAltitudeDrift();
 </script>
 </body>
 </html>
-
-```
