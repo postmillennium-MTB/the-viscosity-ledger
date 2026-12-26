@@ -1768,7 +1768,7 @@ function openPanels(ids){
 }
 
 qlOil.addEventListener('click', ()=>{
-  runSweep=false; runBtn.textContent='Simulate 5 runs \u2014 heat build'; runBtn.style.opacity=1;
+  runSweep=false; syncRunUI(); drawRunsChart(false);
   const shared = {LSC:11, HSC:3, LSR:10, HSR:3, bleed:4, cross:150,
                   psi:100, spacers:1, speed:'med', ambF:95, soak:0, bath:0};
   CFG[0].name='MID-VI OIL';  CFG[0].color='#C9A227'; CFG[0].dash='';
@@ -1787,7 +1787,7 @@ qlOil.addEventListener('click', ()=>{
 });
 
 qlTokens.addEventListener('click', ()=>{
-  runSweep=false; runBtn.textContent='Simulate 5 runs \u2014 heat build'; runBtn.style.opacity=1;
+  runSweep=false; syncRunUI(); drawRunsChart(false);
   const shared = {LSC:11, HSC:3, LSR:10, HSR:3, bleed:4, cross:150,
                   oil:DEFAULT_OIL, ambF:68, soak:0, speed:'med', bath:0, psi:100};
   CFG[0].name='STANDARD';   CFG[0].color='#C9A227'; CFG[0].dash='';
@@ -1806,7 +1806,7 @@ qlTokens.addEventListener('click', ()=>{
 });
 
 qlTemp.addEventListener('click', ()=>{
-  runSweep=false; runBtn.textContent='Simulate 5 runs \u2014 heat build'; runBtn.style.opacity=1;
+  runSweep=false; syncRunUI(); drawRunsChart(false);
   const shared = {LSC:11, HSC:3, LSR:10, HSR:3, bleed:4, cross:150,
                   oil:DEFAULT_OIL, spacers:1, psi:100, speed:'med', bath:0, soak:0};
   CFG[0].name='NORMAL 68\u00B0F';  CFG[0].color='#C9A227'; CFG[0].dash='';
